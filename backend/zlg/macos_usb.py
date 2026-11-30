@@ -1,4 +1,4 @@
-"""Native USB backend for the verified USBCANFD-200U hardware profile."""
+"""Native USB backend for ZLG USBCANFD adapters that speak UCFD."""
 
 from array import array
 from collections import deque
@@ -7,12 +7,14 @@ from struct import Struct, pack
 import time
 
 from can import Message
-from zlg.backend import attempt_cleanup, validate_channel
+from zlg.backend import MAX_CAN_CHANNELS, attempt_cleanup, validate_channel
 from zlg.logutil import Logs
 from zlg.paths import resource_path
-from zlg.ucfd_identity import COMMAND, crc16, encode_packet, exchange_command, query_identity, query_version
+from zlg.ucfd_identity import (
+    COMMAND, UCFDCommandRejected, crc16, encode_packet, exchange_command, query_identity, query_version,
+)
 
-PROFILE = (0x0119, "USBCANFD-200U", 0x0300, 0x0235, 2)
+UCFD_USB_IDS = {(0x3068, 0x0009), (0x04cc, 0x1240)}
 FRAME = Struct("<IIIHBB")
 FD_LENGTHS = frozenset((*range(9), 12, 16, 20, 24, 32, 48, 64))
 RX_CAPACITY = 16_384
@@ -26,6 +28,9 @@ TX_ECHO_FRAME = 0x2000
 # 80 MHz controller. 500 kbit/s: 160 quanta at BRP 1.
 # 2 Mbit/s: 20 quanta at BRP 2. Both use an 80% sample point.
 CHANNEL_CONFIG = pack("<IIBBBBHBBBBH", 80_000_000, 0, 126, 31, 0, 0, 0, 14, 3, 0, 0, 1)
+# At 60 MHz, BRP 1 gives 120 and 30 quanta with the same bitrates and sample points.
+CHANNEL_CONFIG_60MHZ = pack("<IIBBBBHBBBBH", 60_000_000, 0, 94, 23, 0, 0, 0, 22, 5, 0, 0, 0)
+TX_TIMEOUT_OPCODE = 0x44
 
 
 def _tx_packet(message):
@@ -50,9 +55,10 @@ def _periodic_payload(message, slot, period_ms, enabled):
 
 
 class _RxDecoder:
-    def __init__(self):
+    def __init__(self, channel_count=2):
         self.buffer = bytearray()
         self.epoch = None
+        self.channel_count = channel_count
 
     def feed(self, chunk):
         received_at = time.time() if self.epoch is None else None
@@ -94,7 +100,7 @@ class _RxDecoder:
             is_remote = bool(flags & 0x100)
             is_extended = bool(flags & 0x200)
             is_error = kind == 0xf3 or bool(flags & 0x400)
-            if channel not in (0, 1) or size > slot - FRAME.size:
+            if channel >= self.channel_count or size > slot - FRAME.size:
                 raise RuntimeError("USB 接收帧通道或长度不合法。")
             if (is_fd and (size not in FD_LENGTHS or is_remote)) or (not is_fd and size > 8):
                 raise RuntimeError("USB 接收帧类型与长度不匹配。")
@@ -140,7 +146,6 @@ class MacUsbCanBackend:
         self._channels = set()
         self._periodic_channels = set()
         self._pending = deque()
-        self._decoder = _RxDecoder()
         self._handle = None
         self._claimed = False
         self._opened = False
@@ -158,10 +163,10 @@ class MacUsbCanBackend:
         matches = []
         for reference in self._usb.enumerate_devices():
             descriptor = self._usb.get_device_descriptor(reference)
-            if (descriptor.idVendor, descriptor.idProduct) == (0x3068, 0x0009):
+            if (descriptor.idVendor, descriptor.idProduct) in UCFD_USB_IDS:
                 matches.append(reference)
         if len(matches) != 1:
-            raise RuntimeError(f"mac-usb 需要连接一台 3068:0009 设备，当前找到 {len(matches)} 台。")
+            raise RuntimeError(f"mac-usb 需要连接一台兼容 UCFD 的周立功 USB 设备，当前找到 {len(matches)} 台。")
 
         reference = matches[0]
         device = device_type(reference, self._usb)
@@ -171,10 +176,11 @@ class MacUsbCanBackend:
         except (IndexError, KeyError) as exc:
             raise RuntimeError("设备未提供配置 1 的 USB 接口 0。") from exc
         endpoints = {endpoint.bEndpointAddress: endpoint.bmAttributes & 3 for endpoint in interface}
-        if config.bConfigurationValue != 1 or interface.bInterfaceClass != 0xff or endpoints != {
-            0x01: 2, 0x02: 2, 0x81: 2, 0x82: 2, 0x83: 2,
-        }:
-            raise RuntimeError("USB 描述符与已验证的 200U 不匹配。")
+        required_endpoints = (0x01, 0x02, 0x81, 0x82, 0x83)
+        if config.bConfigurationValue != 1 or interface.bInterfaceClass != 0xff or any(
+            endpoints.get(address) != 2 for address in required_endpoints
+        ):
+            raise RuntimeError("设备缺少 UCFD 通信所需的 USB 配置、接口或端点。")
 
         self._handle = self._usb.open_device(reference)
         try:
@@ -188,9 +194,15 @@ class MacUsbCanBackend:
             self._claimed = True
             version = query_version(self._usb, self._handle)
             name, hw, fw, _, can_ports, _ = query_identity(self._usb, self._handle)
-            if (version, name, hw, fw, can_ports) != PROFILE:
-                raise RuntimeError(f"未验证的设备版本：{name!r}, USB 协议 {version:#06x}, "
-                                   f"硬件 {hw:#06x}, 固件 {fw:#06x}, CAN 通道 {can_ports}。")
+            if not name.strip().upper().startswith("USBCANFD"):
+                raise RuntimeError(f"设备报告型号 {name!r}，当前 Mac USB 驱动支持周立功 UCFD 系列。")
+            if not 1 <= can_ports <= MAX_CAN_CHANNELS:
+                raise RuntimeError(f"周立功设备报告了无效的 CAN 通道数 {can_ports}。")
+            self._channel_count = can_ports
+            self._channel_config = CHANNEL_CONFIG if hw >= 0x0300 or can_ports >= 4 else CHANNEL_CONFIG_60MHZ
+            self._decoder = _RxDecoder(can_ports)
+            self._log.info(f"{name}，USB 协议 {version:#06x}，硬件 {hw:#06x}，"
+                           f"固件 {fw:#06x}，CAN 通道 {can_ports}。")
             self._command(0x01)
             self._opened = True
         except BaseException:
@@ -209,14 +221,19 @@ class MacUsbCanBackend:
         return tuple(sorted(self._channels))
 
     def open_channel(self, channel):
-        validate_channel(channel, 2)
+        validate_channel(channel, self._channel_count)
         if not self._opened:
             raise RuntimeError("Mac USB 设备已关闭。")
         if channel in self._channels:
             return
-        self._command(0x11, channel, CHANNEL_CONFIG)
+        self._command(0x11, channel, self._channel_config)
         try:
-            self._command(0x44, payload=pack("<I", 20))
+            try:
+                self._command(TX_TIMEOUT_OPCODE, payload=pack("<I", 20))
+            except UCFDCommandRejected as exc:
+                if exc.status != 1:
+                    raise
+                self._log.warning("设备拒绝设置发送超时，使用固件默认值。")
             # Use an external termination plan on the bench.
             self._command(0x18, channel, b"\xaa")
             if not self._channels:
@@ -232,7 +249,7 @@ class MacUsbCanBackend:
         self._log.info(f"Mac USB 通道 {channel} 已启动（500 kbit/s / 2 Mbit/s）。")
 
     def close_channel(self, channel):
-        validate_channel(channel, 2)
+        validate_channel(channel, self._channel_count)
         if channel in self._channels:
             if channel in self._periodic_channels:
                 try:
@@ -245,7 +262,7 @@ class MacUsbCanBackend:
             self._channels.remove(channel)
             self.clear(channel)
             if not self._channels:
-                self._decoder = _RxDecoder()
+                self._decoder = _RxDecoder(self._channel_count)
             self._log.info(f"Mac USB 通道 {channel} 已停止。")
 
     def set_periodic(self, message, slot, period_ms, *, enabled):

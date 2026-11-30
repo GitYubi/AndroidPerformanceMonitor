@@ -232,6 +232,21 @@ class PeriodicIntegrationTests(unittest.TestCase):
 
 
 class WindowsLayoutAndTimingTests(unittest.TestCase):
+    def test_windows_sdk_finds_100u_after_200u_is_unavailable(self):
+        with patch("zlg.zlgcan.ZCAN") as factory:
+            sdk = factory.return_value
+            sdk.OpenDevice.side_effect = (0, 33)
+            sdk.CloseDevice.return_value = zlgcan.ZCAN_STATUS_OK
+            backend = zlgcan.WindowsCanBackend(0)
+            self.addCleanup(backend.close)
+            self.assertEqual(
+                [args.args[0].value for args in sdk.OpenDevice.call_args_list],
+                [zlgcan.ZCAN_USBCANFD_200U.value, zlgcan.ZCAN_USBCANFD_100U.value],
+            )
+            with self.assertRaisesRegex(ValueError, "通道必须"):
+                backend.open_channel(1)
+            sdk.InitCAN.assert_not_called()
+
     def test_device_error_records_are_reported_outside_can_frames(self):
         with patch("zlg.zlgcan.ZCAN") as factory:
             factory.return_value.OpenDevice.return_value = 1

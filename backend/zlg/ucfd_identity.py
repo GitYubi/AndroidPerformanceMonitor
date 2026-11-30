@@ -1,4 +1,4 @@
-"""UCFD wire transport for the 3068:0009 family.
+"""UCFD wire transport for compatible ZLG USB adapters.
 
 Wire format reference: wentywenty/zlg-deb@6491f7aeed8931ba0ed848ba22d4cb60a8f0112c,
 usbcanfd.h and usbcanfd.c (protocol version and device info requests).
@@ -12,6 +12,14 @@ RESPONSE = Struct("<BBBBB3xI")
 IDENTITY = Struct("<HHH40s20xBB")
 INFO_OPCODE = 0x41
 TIMEOUT_MS = 500
+
+
+class UCFDCommandRejected(RuntimeError):
+    """The device returned a valid command reply with a rejection status."""
+
+    def __init__(self, opcode, status):
+        self.status = status
+        super().__init__(f"UCFD 0x{opcode:02x} command rejected: status={status}.")
 
 
 def crc16(data: bytes) -> bytes:
@@ -67,9 +75,11 @@ def exchange_command(backend, handle, opcode, channel=0, payload=b"", response_s
     payload = bytes(buffer[:length])
     if bytes(buffer[length:length + 2]) != crc16(bytes(header) + payload):
         raise RuntimeError(f"UCFD reply CRC mismatch for 0x{opcode:02x}.")
-    if (tag, reply, extension, index, status, length) != (0x55, opcode, channel, 0, 0, response_size):
+    if (tag, reply, extension, index, length) != (0x55, opcode, channel, 0, response_size):
         raise RuntimeError(
             f"Unexpected UCFD reply for 0x{opcode:02x}: tag=0x{tag:02x}, opcode=0x{reply:02x}, "
             f"channel={extension}, sequence={index}, status={status}, length={length}"
         )
+    if status:
+        raise UCFDCommandRejected(opcode, status)
     return payload

@@ -9,6 +9,7 @@ import { Link, Route, Switch, useLocation, useSearchParams } from "wouter";
 import { useEffect, useState } from "react";
 import {
   Activity,
+  Cpu,
   FolderKanban,
   Gauge,
   Moon,
@@ -22,6 +23,7 @@ import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import UITesting from "./pages/UITesting";
 import MonkeyTesting from "./pages/MonkeyTesting";
+import QnxPerformance from "./pages/QnxPerformance";
 import CanBus from "./pages/CanBus";
 
 function SidebarLink({
@@ -151,6 +153,12 @@ function WorkspaceNav() {
             detail={status.performance ? "采样中" : undefined}
           />
           <SidebarLink
+            href="/qnx"
+            label="QNX 性能监控"
+            icon={Cpu}
+            current={location === "/qnx"}
+          />
+          <SidebarLink
             href="/monkey"
             label="Monkey 压测"
             icon={Activity}
@@ -240,6 +248,7 @@ function Router() {
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/monkey"} component={MonkeyTesting} />
+          <Route path={"/qnx"} component={QnxPerformance} />
           <Route path={"/can"} component={CanBus} />
           <Route path={"/404"} component={NotFound} />
           <Route component={NotFound} />

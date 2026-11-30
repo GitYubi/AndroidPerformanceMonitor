@@ -117,7 +117,7 @@ CORS 已放行 `localhost` / `127.0.0.1` 任意端口（后端本身仅绑定回
 | --- | --- | --- |
 | 目标车机 | 设备下拉框 | 选择状态为 `device` 的设备；刷新按钮重新扫描 ADB 设备。 |
 | 采样窗口 | 时长 5/15/30/60 分钟、采样间隔 0.5/1/2/5 秒 | 默认 2s；较短间隔提高时间分辨率，也会增加设备负载。 |
-| 采样模块 | CPU / Memory / 帧率 开关 | 至少启用一项；未启用模块不渲染图表区。 |
+| 采样模块 | CPU / Memory / 帧率 / QNX 开关 | 至少启用一项。QNX 开关随项目配置启用。 |
 | 帧率数据源 | SurfaceFlinger layer 选择（可选） | 默认自动选择活跃 layer；下方自动显示设备支持的帧率数据源（FrameTimeline / framestats / SF latency）与推荐源。 |
 | 设备日志导出 | ANR / Crash / Tombstone 路径、导出根目录 | 见下文“设备日志导出”。路径配置会**持久化到浏览器本地**，下次打开自动回填。 |
 | 交互诊断 | Perfetto 诊断时长 | 录制真实操作 trace，可下载 `.pftrace` 文件离线分析。 |
@@ -153,6 +153,16 @@ adb devices -l
 性能测试可点击「填入常用车机路径」。Crash 路径留空时使用 `/data/system/dropbox`，填写时仅拉取填写的目录。ANR 和 Tombstone 留空时不导出。导出结果和清理策略写入会话事件，默认导出目录为 `DevicesLogs/<结束时间>/ANR|Crash|Tombstone/`。
 
 Monkey 在任务停止、到期或运行异常退出时统一导出日志，包括关闭性能采集的任务。ANR 使用 `/data/anr`，Tombstone 使用 `/data/tombstones`，Crash 路径规则与性能测试相同。任务详情提供 ZIP 下载、导出结果和已确认的清理数量。ZIP 内的 `manifest.json` 记录各类状态、来源和清理选项。启用清理时先保存并读取核验 ZIP，拉取期间新建或改写且无法核验的文件保留。
+
+## QNX 性能监控
+
+在「性能测试 → 性能监控」的「采样模块」开启 QNX，可在同一会话查看 Android 和 QNX 的 CPU、内存曲线，以及独立的 QNX GPU 曲线。进程排行可切换 Android 和 QNX，QNX 提供 CPU 和 sysram。QNX 数据与该性能会话一起存入 SQLite。
+
+「性能测试 → QNX 性能监控」也支持独立运行和导出 QNX CSV，其记录保存在 `backend/qnx-data/`。每个项目独立配置登录入口。配置格式、B31CS-C09 示例和接口见 [QNX 项目接入与接口](docs/QNX-PERFORMANCE-API.md)。
+
+- CPU 取 `top -b -i 2 -D 1` 最后一帧的整机数据。若固件不显示 idle，使用 user + kernel。
+- 内存记录 `showmem -s` 的 `sysram` 行，保留总量、已用、空闲，画已用比例。供应商输出里的保留内存区域不计入 sysram 曲线。
+- B31CS-C09 的 GPU 使用车机自带的 Sysprofiler，约每 30 秒分别采集 GPU0/GPU1 的利用率，缺测时 CSV 留空。其他项目也可以选择 KGSL 日志作为数据源。
 
 ## UI 用例压测
 

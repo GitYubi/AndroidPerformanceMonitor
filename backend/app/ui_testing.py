@@ -930,10 +930,13 @@ async def delete_ui_project(project_id: str, request: Request):
             raise HTTPException(404, str(error)) from error
         monitor = getattr(request.app.state, 'manager', None)
         monkey = getattr(request.app.state, 'monkey', None)
+        qnx = getattr(request.app.state, 'qnx', None)
         if monitor and any(runtime.request.project_id == project_id for runtime in monitor.active.values()):
             raise HTTPException(409, '项目的性能测试正在运行，请等待运行结束后再删除')
         if monkey and any(runtime.config.project_id == project_id for runtime in monkey.active.values()):
             raise HTTPException(409, '项目的 Monkey 测试正在运行，请等待运行结束后再删除')
+        if qnx and qnx.active_project == project_id:
+            raise HTTPException(409, '项目的 QNX 性能测试正在运行，请先停止采集')
         if any(project_id in projects for projects in service.stress.projects.values()):
             raise HTTPException(409, '项目相关用例正在压测，请先停止压测')
         performance = monitor.store.list_sessions(limit=None, project_id=project_id) if monitor else []
@@ -946,6 +949,8 @@ async def delete_ui_project(project_id: str, request: Request):
         with ExitStack() as rollback, closing(store.connect()) as conn:
             if monkey:
                 conn.execute('ATTACH DATABASE ? AS monkey_jobs', (str(monkey.store.index),))
+            if qnx:
+                conn.execute('ATTACH DATABASE ? AS qnx_runs', (str(qnx.path),))
             cases = [json.loads(row[0]) for row in conn.execute('SELECT body FROM cases')]
             runs = [json.loads(row[0]) for row in conn.execute('SELECT body FROM runs')]
             for run in runs:
@@ -1027,6 +1032,9 @@ async def delete_ui_project(project_id: str, request: Request):
                 conn.execute('DELETE FROM stress_batches WHERE project_id=?', (project_id,))
                 if monkey:
                     conn.executemany('DELETE FROM monkey_jobs.jobs WHERE id=?', [(run['id'],) for run in monkey_runs])
+                if qnx:
+                    conn.execute('DELETE FROM qnx_runs.sample WHERE run_id IN (SELECT id FROM qnx_runs.run WHERE project_id=?)', (project_id,))
+                    conn.execute('DELETE FROM qnx_runs.run WHERE project_id=?', (project_id,))
                 conn.commit()
             except (OSError, ValueError, sqlite3.Error) as error:
                 raise HTTPException(409, str(error)) from error

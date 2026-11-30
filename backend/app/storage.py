@@ -111,6 +111,13 @@ class SessionWriter:
             )
         self.connection.commit()
 
+    def write_qnx_sample(self, point: dict[str, Any]) -> None:
+        self.connection.execute(
+            "INSERT INTO qnx_sample (ts_ms, kind, payload) VALUES (?, ?, ?)",
+            (time.time_ns() // 1_000_000, point.get("sample_kind", "system"), json.dumps(point, ensure_ascii=False)),
+        )
+        self.connection.commit()
+
     def add_event(self, severity: str, code: str, message: str) -> None:
         self.connection.execute(
             "INSERT INTO event (ts_ms, severity, code, message) VALUES (?, ?, ?, ?)",
@@ -328,6 +335,13 @@ class SessionStore:
             );
             CREATE INDEX idx_process_sample_name ON process_sample(process_name);
             CREATE INDEX idx_sample_ts ON sample(ts_ms);
+            CREATE TABLE qnx_sample (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ts_ms INTEGER NOT NULL,
+                kind TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+            CREATE INDEX idx_qnx_sample_kind ON qnx_sample(kind, id);
             CREATE TABLE event (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 ts_ms INTEGER NOT NULL,
@@ -405,6 +419,38 @@ class SessionStore:
     def get_all_samples(self, session_id: str) -> list[dict[str, Any]]:
         """全量采样点（报告生成用，不做行数限制）。"""
         return self._read_series(session_id, None)
+
+    def get_qnx(self, session_id: str, metric: str, *, full: bool) -> dict[str, list]:
+        data = {"points": [], "processes": []}
+        with closing(_connect(self.database_path(session_id))) as connection:
+            if not connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='qnx_sample'").fetchone():
+                return data
+            rows = connection.execute("""
+                SELECT ts_ms, payload FROM (
+                    SELECT id, ts_ms, payload FROM qnx_sample WHERE kind = 'system' ORDER BY id DESC LIMIT ?
+                )
+                UNION ALL
+                SELECT ts_ms, payload FROM (
+                    SELECT id, ts_ms, payload FROM qnx_sample WHERE kind = 'gpu' ORDER BY id DESC LIMIT ?
+                )
+                ORDER BY ts_ms
+            """, (-1 if full else 180, -1 if full else 60))
+            data["points"] = [{"ts_ms": row["ts_ms"], **json.loads(row["payload"])} for row in rows]
+            rows = connection.execute("""
+                WITH samples AS (
+                    SELECT json_extract(item.value, '$.name') AS process_name,
+                           json_extract(item.value, '$.pid') AS pid,
+                           json_extract(item.value, '$.value') AS value
+                    FROM qnx_sample, json_each(qnx_sample.payload, ?) AS item WHERE kind = 'process'
+                )
+                SELECT process_name, pid, ROUND(AVG(value), 2) AS average,
+                       ROUND(MAX(value), 2) AS peak, COUNT(value) AS samples
+                FROM samples WHERE value IS NOT NULL
+                GROUP BY process_name, pid
+                ORDER BY average DESC, peak DESC, pid LIMIT 10
+            """, ("$.cpu" if metric == "cpu" else "$.sysram",))
+            data["processes"] = [dict(row) for row in rows]
+        return data
 
     def get_processes(self, session_id: str, metric: str, limit: int = 10) -> list[dict[str, Any]]:
         column = {"cpu": "cpu_pct", "pss": "pss_kb", "rss": "rss_kb"}.get(metric)

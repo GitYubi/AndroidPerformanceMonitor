@@ -5,13 +5,15 @@ from struct import pack, unpack_from
 import tempfile
 from threading import Event
 import unittest
-from unittest.mock import Mock, call, patch
+from unittest.mock import MagicMock, Mock, call, patch
 
 from can import Message
 from zlg.backend import LoopbackBackend
-from zlg.macos_usb import CHANNEL_CONFIG, MacUsbCanBackend, _RxDecoder, _periodic_payload, _tx_packet
+from zlg.macos_usb import (
+    CHANNEL_CONFIG, CHANNEL_CONFIG_60MHZ, MacUsbCanBackend, _RxDecoder, _periodic_payload, _tx_packet,
+)
 from zlg.paths import ROOT
-from zlg.ucfd_identity import RESPONSE, crc16, encode_packet, exchange_command
+from zlg.ucfd_identity import RESPONSE, UCFDCommandRejected, crc16, encode_packet, exchange_command
 from zlg.zlgcan import zlgCan
 
 
@@ -26,12 +28,70 @@ class MacUsbWireTests(unittest.TestCase):
         device._decoder = _RxDecoder()
         device._claimed = False
         device._handle = None
+        device._channel_count = 2
+        device._channel_config = CHANNEL_CONFIG
         device._command = Mock()
         device._read_rx = Mock(return_value=b"")
         device._log = Mock()
         device.continuous_rx = False
         device.send = Mock(side_effect=AssertionError("Hardware timing must not send from the host."))
         return device
+
+    def test_usb_open_uses_reported_model_and_hardware_capabilities(self):
+        for version, product, model, hardware, firmware, ports, timing in (
+            (0x0113, (0x3068, 0x0009), "USBCANFD-200U", 0x0300, 0x0209, 2, CHANNEL_CONFIG),
+            (0x0119, (0x3068, 0x0009), "USBCANFD-200U", 0x0300, 0x0235, 2, CHANNEL_CONFIG),
+            (0x010f, (0x04cc, 0x1240), "USBCANFD-100U", 0x0200, 0x0210, 1, CHANNEL_CONFIG_60MHZ),
+        ):
+            with self.subTest(model=model, version=version):
+                device = self.periodic_backend()
+                device._opened = False
+                device._usb = Mock()
+                reference = object()
+                handle = object()
+                device._usb.enumerate_devices.return_value = [reference]
+                device._usb.get_device_descriptor.return_value = Mock(idVendor=product[0], idProduct=product[1])
+                device._usb.open_device.return_value = handle
+                device._usb.get_configuration.return_value = 1
+                endpoints = [Mock(bEndpointAddress=address, bmAttributes=2) for address in (1, 2, 129, 130, 131, 132)]
+                config = MagicMock(bConfigurationValue=1)
+                interface = MagicMock(bInterfaceClass=0xff)
+                config.__getitem__.return_value = interface
+                interface.__iter__.return_value = iter(endpoints)
+                with patch("zlg.macos_usb.query_version", return_value=version), \
+                        patch("zlg.macos_usb.query_identity", return_value=(model, hardware, firmware, 0, ports, 0)):
+                    device._open(Mock(return_value={0: config}))
+                try:
+                    self.assertTrue(device.is_online())
+                    self.assertEqual(device._channel_count, ports)
+                    device._command.assert_called_once_with(0x01)
+                    device.open_channel(0)
+                    self.assertIn(call(0x11, 0, timing), device._command.call_args_list)
+                    with self.assertRaisesRegex(ValueError, "通道必须"):
+                        device.open_channel(ports)
+                finally:
+                    device.close()
+                device._usb.release_interface.assert_called_once_with(handle, 0)
+
+    def test_optional_tx_timeout_rejection_does_not_mask_other_usb_failures(self):
+        for error in (UCFDCommandRejected(0x44, 1), UCFDCommandRejected(0x44, 2), RuntimeError("CRC")):
+            with self.subTest(error=error):
+                device = self.periodic_backend()
+
+                def command(opcode, *_args, **_kwargs):
+                    if opcode == 0x44:
+                        raise error
+
+                device._command.side_effect = command
+                if isinstance(error, UCFDCommandRejected) and error.status == 1:
+                    device.open_channel(0)
+                    self.assertEqual(device.channels, (0,))
+                    device._command.assert_called_with(0x12, 0)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, str(error).rstrip(".")):
+                        device.open_channel(0)
+                    self.assertEqual(device.channels, ())
+                    device._command.assert_called_with(0x13, 0)
 
     def test_hardware_periodic_classic_and_fd_payloads(self):
         classic = Message(channel=0, arbitration_id=0x230, is_extended_id=False, data=b"\xa5")
@@ -271,13 +331,8 @@ class MacUsbWireTests(unittest.TestCase):
         self.assertAlmostEqual(third.timestamp - second.timestamp, 0.020, places=6)
 
     def test_open_channel_accepts_periodic_tx_without_a_session_frame_limit(self):
-        device = MacUsbCanBackend.__new__(MacUsbCanBackend)
-        device._opened = True
-        device._channels = set()
-        device._periodic_channels = set()
-        device._command = Mock()
-        device._read_rx = Mock(return_value=b"")
-        device._log = Mock()
+        device = self.periodic_backend()
+        del device.send
         device._usb = Mock()
         device._handle = object()
         device._last_tx = float("-inf")
@@ -288,11 +343,13 @@ class MacUsbWireTests(unittest.TestCase):
 
         device.open_channel(1)
         self.assertEqual(device.channels, (1,))
-        clock, mode = unpack_from("<II", CHANNEL_CONFIG)
-        self.assertEqual((clock, mode), (80_000_000, 0))
-        for offset, expected in [(8, 500_000), (14, 2_000_000)]:
-            tseg1, tseg2, _, _, prescaler = unpack_from("<BBBBH", CHANNEL_CONFIG, offset)
-            self.assertEqual(clock // ((prescaler + 1) * (tseg1 + tseg2 + 3)), expected)
+        for config, expected_clock in ((CHANNEL_CONFIG, 80_000_000), (CHANNEL_CONFIG_60MHZ, 60_000_000)):
+            clock, mode = unpack_from("<II", config)
+            self.assertEqual((clock, mode), (expected_clock, 0))
+            for offset, expected in [(8, 500_000), (14, 2_000_000)]:
+                tseg1, tseg2, _, _, prescaler = unpack_from("<BBBBH", config, offset)
+                self.assertEqual(clock // ((prescaler + 1) * (tseg1 + tseg2 + 3)), expected)
+                self.assertAlmostEqual((tseg1 + 2) / (tseg1 + tseg2 + 3), 0.8)
 
         def ack(_handle, _ep, _interface, buffer, _timeout):
             header = bytes.fromhex("55 f2 01 00 00 01")

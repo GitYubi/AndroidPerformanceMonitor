@@ -119,6 +119,8 @@ client/public/__manus__/version.json
 /DevicesLogs/
 /backend/ui-data/
 /backend/monkey-data/
+/backend/qnx-data/
+/backend/config/qnx-profiles.local.json
 **/midscene_run/
 
 # Local design preview depends on an external personal canvas

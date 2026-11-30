@@ -38,6 +38,7 @@ from .frame_sources import (
     capture_frame_metrics,
 )
 from .models import ProcessSample, SamplePayload, StartSessionRequest, SystemMemorySample
+from .qnx_performance import QnxMonitor, QnxProfile, capture_qnx
 from .storage import SessionStore, SessionWriter
 
 # 项目根目录（backend/app 的上级的上级）：设备日志默认导出到 <root>/DevicesLogs
@@ -80,6 +81,7 @@ class RuntimeSession:
     preserve_device_logs: bool = False
     inflight: set[asyncio.Task] = field(default_factory=set)
     export_device_logs: bool = True
+    qnx_profile: QnxProfile | None = None
 
 
 # 前台包名刷新周期（0.5s 间隔下 ≈ 2s 检测一次应用切换）
@@ -99,6 +101,7 @@ class MonitorManager:
         self.store = SessionStore(data_root)
         self.active: dict[str, RuntimeSession] = {}
         self.ui_manager = None
+        self.qnx_manager: QnxMonitor | None = None
         self.reserved_by: str | None = None
         self.start_lock = asyncio.Lock()
 
@@ -116,19 +119,37 @@ class MonitorManager:
     async def _start(self, request: StartSessionRequest, *, export_device_logs: bool) -> str:
         if self.active:
             raise ValueError("已有测试会话运行中；请先停止当前会话")
-        devices = await list_devices()
-        matched = next((device for device in devices if device.serial == request.serial), None)
-        if matched is None:
-            raise ValueError("未发现指定 ADB 设备")
-        if matched.state != "device":
-            raise ValueError(f"设备当前状态为 {matched.state}，请确认调试授权后重试")
+        if not request.metrics.qnx:
+            return await self._start_runtime(request, export_device_logs=export_device_logs)
+        if self.qnx_manager is None:
+            raise ValueError("QNX 采样服务不可用")
+        profile = await self.qnx_manager.attach(request.project_id)
+        try:
+            return await self._start_runtime(request, export_device_logs=export_device_logs, profile=profile)
+        except BaseException:
+            self.qnx_manager.attached_project = None
+            raise
+
+    async def _start_runtime(self, request: StartSessionRequest, *, export_device_logs: bool,
+                             profile: QnxProfile | None = None) -> str:
+        android = request.metrics.android_enabled
+        serial = request.serial
+        if android or (profile and profile.transport == "adb_ssh"):
+            if not serial:
+                raise ValueError("请选择已授权的 ADB 设备")
+            devices = await list_devices()
+            matched = next((device for device in devices if device.serial == serial), None)
+            if matched is None:
+                raise ValueError("未发现指定 ADB 设备")
+            if matched.state != "device":
+                raise ValueError(f"设备当前状态为 {matched.state}，请确认调试授权后重试")
 
         session_id = str(uuid.uuid4())
         created_at_ms = int(time.time() * 1000)
-        sdk_version = await get_sdk_version(request.serial)
+        sdk_version = await get_sdk_version(serial) if android and serial else None
         metadata = {
             "session_id": session_id,
-            "serial": request.serial,
+            "serial": serial or (profile.host if profile else ""),
             "project_id": request.project_id,
             "project_name": request.project_name,
             "created_at_ms": created_at_ms,
@@ -137,7 +158,7 @@ class MonitorManager:
             "memory_cycle_skip": request.memory_cycle_skip,
             "memory_interval_ms": request.memory_interval_ms,
             "memory_detail_interval_ms": request.memory_interval_ms * MEMORY_DETAIL_INTERVAL_FACTOR,
-            "enabled_metrics": request.metrics.model_dump(),
+            "enabled_metrics": request.metrics.model_dump(exclude=set() if profile else {"qnx"}),
             "surface_layer": request.surface_layer,
             "sdk_version": sdk_version,
             "app_version": "0.2.0",
@@ -150,9 +171,10 @@ class MonitorManager:
             writer=writer,
             selected_surface_layer=request.surface_layer,
             sdk_version=sdk_version,
-            export_device_logs=export_device_logs,
+            export_device_logs=export_device_logs and android,
+            qnx_profile=profile,
         )
-        if sdk_version is None:
+        if android and sdk_version is None:
             writer.add_event("warning", "sdk_probe_failed", "无法读取设备 SDK 版本；帧率数据源将按未知版本探测并降级。")
         self.active[session_id] = runtime
         runtime.task = asyncio.create_task(self._run(runtime), name=f"monitor-{session_id}")
@@ -185,6 +207,12 @@ class MonitorManager:
         interval_seconds = runtime.request.interval_ms / 1000
         next_tick = started_monotonic
         final_state = "completed"
+        qnx_task = None
+        if runtime.qnx_profile:
+            qnx_task = asyncio.create_task(capture_qnx(
+                runtime.qnx_profile, runtime.request.serial, 5, deadline, runtime.stop_event,
+                runtime.writer.write_qnx_sample, rankings=True,
+            ))
 
         try:
             while time.monotonic() < deadline:
@@ -192,11 +220,14 @@ class MonitorManager:
                     final_state = "stopped"
                     break
 
-                payload = await self._capture_once(runtime)
-                runtime.sample_cycle += 1
-                runtime.writer.write_sample(payload)
-                next_tick = max(next_tick + interval_seconds, time.monotonic() + min(0.1, interval_seconds / 10))
-                delay = max(0.0, next_tick - time.monotonic())
+                if runtime.request.metrics.android_enabled:
+                    payload = await self._capture_once(runtime)
+                    runtime.sample_cycle += 1
+                    runtime.writer.write_sample(payload)
+                    next_tick = max(next_tick + interval_seconds, time.monotonic() + min(0.1, interval_seconds / 10))
+                else:
+                    next_tick = deadline
+                delay = max(0.0, min(next_tick, deadline) - time.monotonic())
                 try:
                     await asyncio.wait_for(runtime.stop_event.wait(), timeout=delay)
                 except TimeoutError:
@@ -211,6 +242,11 @@ class MonitorManager:
             runtime.writer.add_event("error", "runtime_failure", str(exc))
         finally:
             try:
+                if qnx_task:
+                    runtime.stop_event.set()
+                    result, = await asyncio.gather(qnx_task, return_exceptions=True)
+                    if isinstance(result, Exception):
+                        runtime.writer.add_event("warning", "qnx_capture_failed", f"QNX 采样异常：{result}")
                 pending = set(runtime.inflight)
                 pending.update(task for task in (
                     runtime.memory_task, runtime.system_memory_task, runtime.process_rss_task
@@ -237,6 +273,8 @@ class MonitorManager:
                     logging.getLogger(__name__).exception("Could not finalize monitor session %s", runtime.session_id)
                     raise
                 finally:
+                    if runtime.qnx_profile and self.qnx_manager:
+                        self.qnx_manager.attached_project = None
                     self.active.pop(runtime.session_id, None)
 
     def _spawn(self, runtime: RuntimeSession, coroutine) -> asyncio.Task:

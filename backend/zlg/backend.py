@@ -23,7 +23,10 @@ class CanBackend(Protocol):
     def close(self) -> None: ...
 
 
-def validate_channel(channel: int, max_channels: int = 4) -> None:
+MAX_CAN_CHANNELS = 8
+
+
+def validate_channel(channel: int, max_channels: int = MAX_CAN_CHANNELS) -> None:
     if type(channel) is not int or not 0 <= channel < max_channels:
         raise ValueError(f"通道必须在 0 到 {max_channels - 1} 之间。")
 
@@ -52,7 +55,7 @@ class LoopbackBackend:
         return tuple(sorted(self._channels))
 
     def open_channel(self, channel):
-        validate_channel(channel)
+        validate_channel(channel, 4)
         if self._closed:
             raise RuntimeError("模拟设备已关闭。")
         self._channels.add(channel)

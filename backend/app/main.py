@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from contextlib import AsyncExitStack, asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager, nullcontext
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, AsyncIterator
@@ -26,6 +26,7 @@ from .ui_map import MapStore, router as map_router
 from .ui_stream import router as stream_router
 from .monkey import MonkeyManager, router as monkey_router
 from .can_service import CanService, router as can_router
+from .qnx_performance import QnxMonitor, router as qnx_router
 
 
 DATA_ROOT = Path(__file__).resolve().parents[1] / "data"
@@ -50,6 +51,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.monkey = MonkeyManager(DATA_ROOT.parent / 'monkey-data', manager, app.state.ui, app.state.interactions)
         shutdown.push_async_callback(app.state.monkey.close)
         await app.state.monkey.recover()
+        app.state.qnx = QnxMonitor(DATA_ROOT.parent / "qnx-data")
+        manager.qnx_manager = app.state.qnx
+        shutdown.push_async_callback(app.state.qnx.close)
         yield
 
 
@@ -59,6 +63,7 @@ app.include_router(map_router)
 app.include_router(stream_router)
 app.include_router(monkey_router)
 app.include_router(can_router)
+app.include_router(qnx_router)
 app.add_middleware(
     CORSMiddleware,
     # 前端 dev server 可能落在 localhost 任意端口（3000 被占用时自动顺延），
@@ -119,13 +124,13 @@ async def start_session(payload: StartSessionRequest, request: Request) -> dict[
     manager = manager_from(request)
     try:
         ui = request.app.state.ui
-        async with ui.lock, ui.device_lock(payload.serial):
+        async with ui.lock, (ui.device_lock(payload.serial) if payload.serial else nullcontext()):
             ui.store.images.require_project(payload.project_id)
             project = next(item for item in ui.store.images.projects() if item['id'] == payload.project_id)
-            if not ui.has_active_device(payload.serial):
+            if payload.serial and not ui.has_active_device(payload.serial):
                 await request.app.state.monkey.clean_stale_temp(payload.serial)
             session_id = await manager.start(payload.model_copy(update={'project_name': project['name']}))
-            if ui.has_active_device(payload.serial):
+            if payload.serial and ui.has_active_device(payload.serial):
                 manager.active[session_id].preserve_device_logs = True
                 ui.link_performance(payload.serial, session_id)
     except (AdbError, ValueError) as exc:
@@ -244,6 +249,15 @@ async def session_detail(session_id: str, request: Request) -> dict[str, object]
     if session is None:
         raise HTTPException(status_code=404, detail="会话不存在")
     return session
+
+
+@app.get("/api/sessions/{session_id}/qnx")
+def session_qnx(session_id: str, request: Request, metric: str = Query("cpu", pattern="^(cpu|sysram)$"),
+                full: bool = False) -> dict:
+    store = manager_from(request).store
+    if store.get_session(session_id) is None:
+        raise HTTPException(404, "会话不存在")
+    return store.get_qnx(session_id, metric, full=full)
 
 
 @app.get("/api/sessions/{session_id}/series")

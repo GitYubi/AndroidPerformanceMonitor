@@ -36,7 +36,7 @@ from cantools.database import Message
 from can.io import BLFWriter
 from can import Message as can_Message
 from zlg.FunctionRely import FunctionRely
-from zlg.backend import CanBackend, LoopbackBackend, attempt_cleanup, validate_channel
+from zlg.backend import MAX_CAN_CHANNELS, CanBackend, LoopbackBackend, attempt_cleanup, validate_channel
 from zlg.wake import encode_wake_message
 from zlg.periodic import HardwarePeriodicSend, PeriodicSend, PulseSend
 from zlg.tx_timing import TxSample, TxTiming
@@ -101,7 +101,19 @@ ZCAN_CANFDCOM_100IE   = ZCAN_DEVICE_TYPE(44)
 ZCAN_CANSCOPE         = ZCAN_DEVICE_TYPE(45)
 ZCAN_CLOUD            = ZCAN_DEVICE_TYPE(46)
 ZCAN_CANDTU_NET_400   = ZCAN_DEVICE_TYPE(47)
+ZCAN_USBCANFD_800U    = ZCAN_DEVICE_TYPE(59)
+ZCAN_USBCANFD_400U    = ZCAN_DEVICE_TYPE(76)
+ZCAN_USBCANFD_800H    = ZCAN_DEVICE_TYPE(85)
 ZCAN_VIRTUAL_DEVICE   = ZCAN_DEVICE_TYPE(99)
+
+ZLG_USB_CANFD_TYPES = (
+    (ZCAN_USBCANFD_200U, 2),
+    (ZCAN_USBCANFD_100U, 1),
+    (ZCAN_USBCANFD_MINI, 1),
+    (ZCAN_USBCANFD_400U, 4),
+    (ZCAN_USBCANFD_800U, 8),
+    (ZCAN_USBCANFD_800H, 8),
+)
 
 '''
 接口返回状态
@@ -849,9 +861,13 @@ class WindowsCanBackend:
         self._unreleased_channels = {}
         self._error_log = Logs()
         try:
-            self._handle = self._sdk.OpenDevice(ZCAN_USBCANFD_200U, device_index, 0)
-            if not self._handle:
-                raise RuntimeError("打开设备失败，请检查周立功驱动、USB 连接及设备占用情况。")
+            for device_type, channel_count in ZLG_USB_CANFD_TYPES:
+                self._handle = self._sdk.OpenDevice(device_type, device_index, 0)
+                if self._handle:
+                    self._channel_count = channel_count
+                    break
+            else:
+                raise RuntimeError("未能打开周立功 USB CAN FD 设备，请检查驱动、USB 连接及设备占用情况。")
         except Exception:
             self._sdk.close_log()
             self._error_log.close()
@@ -867,7 +883,7 @@ class WindowsCanBackend:
         return tuple(sorted(self._channels))
 
     def open_channel(self, channel):
-        validate_channel(channel, 2)
+        validate_channel(channel, self._channel_count)
         if channel in self._channels:
             return
         if channel in self._unreleased_channels:
@@ -1000,7 +1016,7 @@ class WindowsCanBackend:
         label = _WINDOWS_ERROR_NAMES.get((kind, subtype), "设备错误")
         if state == 4:
             label = f"Bus-Off / {label}"
-        key = (item.chnl if item.chnl in (0, 1) else -1, label)
+        key = (item.chnl if item.chnl < self._channel_count else -1, label)
         self._device_error_counts[key] += 1
         self._device_error_samples[key] = (item.chnl, stamp, kind, subtype, state, rx, tx, detail)
 
@@ -1106,7 +1122,7 @@ class zlgCan:
         self._periodic_faults = set()
         self._open_channels = self._backend.channels
         self._pending = deque(maxlen=4096)
-        self._diagnostic_frames = {channel: deque(maxlen=512) for channel in range(4)}
+        self._diagnostic_frames = {channel: deque(maxlen=512) for channel in range(MAX_CAN_CHANNELS)}
         self._continuous_rx = getattr(self._backend, "continuous_rx", False)
         self._receive_stop = threading.Event()
         self._receive_thread = None

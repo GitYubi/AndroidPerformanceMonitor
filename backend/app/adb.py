@@ -79,7 +79,13 @@ async def run_adb(
     if serial:
         command.extend(["-s", serial])
     command.extend(arguments)
+    return await run_cli(command, label="ADB", timeout_seconds=timeout_seconds, input_data=input_data, cwd=cwd)
 
+
+async def run_cli(
+    command: list[str], *, label: str, timeout_seconds: float,
+    input_data: bytes | None = None, cwd: str | PathLike[str] | None = None,
+) -> str:
     spawn = asyncio.create_task(asyncio.create_subprocess_exec(
         *command,
         stdin=asyncio.subprocess.PIPE if input_data is not None else None,
@@ -113,14 +119,14 @@ async def run_adb(
             except ProcessLookupError:
                 pass
             await process.communicate()
-        raise AdbError(f"ADB 命令超时（{timeout_seconds:.0f}s）") from exc
+        raise AdbError(f"{label} 命令超时（{timeout_seconds:.0f}s）") from exc
     except OSError as exc:
-        raise AdbError(f"无法启动 ADB：{exc}") from exc
+        raise AdbError(f"无法启动 {label}：{exc}") from exc
 
     output = stdout.decode("utf-8", errors="replace")
     error = stderr.decode("utf-8", errors="replace").strip()
     if process.returncode != 0:
-        raise AdbError(error or output.strip() or f"ADB 返回 {process.returncode}")
+        raise AdbError(error or output.strip() or f"{label} 返回 {process.returncode}")
     return output
 
 

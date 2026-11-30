@@ -588,10 +588,9 @@ export default function CanBus() {
               disabled={status.open}
               onChange={e => setChannel(Number(e.target.value))}
             >
-              <option value={0}>通道 0</option>
-              <option value={1}>通道 1</option>
-              {backend === "hirain" && <option value={2}>通道 2</option>}
-              {backend === "hirain" && <option value={3}>通道 3</option>}
+              {Array.from({ length: backend === "hirain" ? 4 : 8 }, (_, number) => (
+                <option key={number} value={number}>通道 {number}</option>
+              ))}
             </select>
             <button
               className={button}

@@ -14,6 +14,11 @@ class MetricsConfig(BaseModel):
     cpu: bool = True
     memory: bool = True
     fps: bool = True
+    qnx: bool = False
+
+    @property
+    def android_enabled(self) -> bool:
+        return self.cpu or self.memory or self.fps
 
     def enabled_names(self) -> list[str]:
         return [name for name, enabled in self.model_dump().items() if enabled]
@@ -22,7 +27,7 @@ class MetricsConfig(BaseModel):
 class StartSessionRequest(BaseModel):
     """创建会话的受限请求体，最长持续 60 分钟。"""
 
-    serial: str = Field(min_length=1, max_length=128)
+    serial: str | None = Field(default=None, min_length=1, max_length=128)
     project_id: str = Field(default="default", pattern=r"^(?:default|[a-f0-9]{32})$")
     project_name: str = Field(default="默认项目", max_length=100)
     duration_seconds: int = Field(default=900, ge=1, le=3600)
@@ -40,7 +45,9 @@ class StartSessionRequest(BaseModel):
 
     @field_validator("serial")
     @classmethod
-    def serial_is_safe(cls, value: str) -> str:
+    def serial_is_safe(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._:-")
         if any(character not in allowed for character in value):
             raise ValueError("ADB 序列号包含不允许的字符")
@@ -50,6 +57,8 @@ class StartSessionRequest(BaseModel):
     def has_enabled_metric(self) -> "StartSessionRequest":
         if not self.metrics.enabled_names():
             raise ValueError("至少需要启用一项测试")
+        if self.metrics.android_enabled and not self.serial:
+            raise ValueError("Android 采样需要选择已授权的 ADB 设备")
         return self
 
     @property

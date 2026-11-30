@@ -35,6 +35,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -48,6 +49,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 type MetricKey = "cpu" | "memory" | "fps";
 type ProcessMetric = "cpu" | "pss" | "rss" | "rss_growth";
+type QnxProcessMetric = "cpu" | "sysram";
+
+type QnxPoint = {
+  ts_ms: number;
+  sample_kind?: "system" | "gpu";
+  cpu_pct: number | null;
+  memory: { total_kib: number; used_kib: number; free_kib: number } | null;
+  gpu: Record<string, number>;
+  gpu_status: string | null;
+  error?: string;
+};
+type QnxData = { points: QnxPoint[]; processes: ProcessRow[] };
+type QnxConnection = { transport: "adb_ssh" | "ssh" | null; config_error?: string; gpu_source?: string };
 
 interface Device {
   serial: string;
@@ -132,7 +146,7 @@ interface MonitorSession {
   ended_at_ms?: number | null;
   duration_seconds: number;
   interval_ms: number;
-  enabled_metrics: Record<MetricKey, boolean>;
+  enabled_metrics: Record<MetricKey, boolean> & { qnx?: boolean };
   surface_layer?: string | null;
   dir_name?: string;
   summary: { sample_count?: number; metrics?: Record<string, SummaryMetric> };
@@ -320,13 +334,22 @@ function MetricToggle({ metric, checked, onCheckedChange }: { metric: MetricKey;
   );
 }
 
-function MetricChart({ metric, points, height }: { metric: MetricKey; points: SessionPoint[]; height: number }) {
+function MetricChart({ metric, points, qnx, height }: {
+  metric: MetricKey; points: SessionPoint[]; qnx?: QnxPoint[]; height: number;
+}) {
   const meta = METRIC_META[metric];
   const dataKey = meta.apiKey as keyof SessionPoint;
   const isFramePipeline = metric === "fps";
-  const hasData = isFramePipeline
+  const androidHasData = isFramePipeline
     ? points.some((point) => point.fps !== null || point.app_render_fps !== null || point.jank_pct !== null)
     : points.some((point) => point[dataKey] != null);
+  const qnxSeries = qnx?.map(point => ({ ts_ms: point.ts_ms,
+    qnxValue: metric === "cpu" ? point.cpu_pct : point.memory && point.memory.used_kib / point.memory.total_kib * 100,
+  }));
+  const qnxHasData = qnxSeries?.some(point => point.qnxValue != null);
+  const hasData = androidHasData || qnxHasData;
+  const firstTs = Math.min(points[0]?.ts_ms ?? Infinity, qnxSeries?.[0]?.ts_ms ?? Infinity);
+  const lastTs = Math.max(points.at(-1)?.ts_ms ?? -Infinity, qnxSeries?.at(-1)?.ts_ms ?? -Infinity);
   // 应用渲染 R 线拆分为两条：活跃期实线（真实值）与空闲期虚线（保持最后一次活跃值）。
   let lastRenderFps: number | null = null;
   const renderFpsActive: (number | null)[] = [];
@@ -370,17 +393,20 @@ function MetricChart({ metric, points, height }: { metric: MetricKey; points: Se
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: meta.color, boxShadow: `0 0 12px ${meta.color}` }} />
           <div>
             <h2 className="text-xs font-semibold tracking-[0.08em] text-slate-100">{meta.label}</h2>
-            <p className="font-telemetry text-[10px] uppercase tracking-wider text-slate-500">{isFramePipeline ? `LIVE TRACE · SOURCE ${frameSourceLabel(latest?.frame_source)} · RENDER / PRESENT / JANK` : metric === "memory" ? "(MemTotal − MemAvailable) / MemTotal · %" : `LIVE TRACE · ${meta.unit}`}</p>
+            <p className="font-telemetry text-[10px] uppercase tracking-wider text-slate-500">{isFramePipeline ? `LIVE TRACE · SOURCE ${frameSourceLabel(latest?.frame_source)} · RENDER / PRESENT / JANK` : metric === "memory" ? (qnx ? "Android MemAvailable · QNX sysram 已用 / 总量" : "(MemTotal − MemAvailable) / MemTotal · %") : `LIVE TRACE · ${meta.unit}`}</p>
           </div>
         </div>
-        <span className="font-telemetry text-[11px] text-slate-300">{hasData ? latestText : metric === "memory" && points.length ? "未记录系统内存率" : "等待首个采样点"}</span>
+        <span className="font-telemetry text-right text-[11px] text-slate-300">
+          {androidHasData ? (qnx ? `Android ${latestText}` : latestText) : !qnx && (metric === "memory" && points.length ? "未记录系统内存率" : "等待首个采样点")}
+          {qnx && <span className="block text-violet-300">QNX {formatValue(qnxSeries?.at(-1)?.qnxValue, "%")}</span>}
+        </span>
       </div>
       <div className="h-[calc(100%-58px)] px-1 pb-2">
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={{ top: 4, right: 20, left: -15, bottom: 0 }}>
               <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="2 5" vertical={false} />
-              <XAxis dataKey="ts_ms" tickFormatter={formatTime} minTickGap={46} tick={{ fill: "var(--chart-tick)", fontSize: 10, fontFamily: "IBM Plex Mono" }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="ts_ms" type={qnx ? "number" : "category"} allowDuplicatedCategory={!qnx} domain={qnx ? [firstTs, Math.max(firstTs + 1, lastTs)] : undefined} tickFormatter={formatTime} minTickGap={46} tick={{ fill: "var(--chart-tick)", fontSize: 10, fontFamily: "IBM Plex Mono" }} axisLine={false} tickLine={false} />
               <YAxis yAxisId="fps" width={44} domain={metric === "memory" ? [0, 100] : undefined} tick={{ fill: "var(--chart-tick)", fontSize: 10, fontFamily: "IBM Plex Mono" }} axisLine={false} tickLine={false} />
               {isFramePipeline && <YAxis yAxisId="jank" orientation="right" width={36} domain={[0, 100]} tick={{ fill: "var(--chart-jank)", fontSize: 9, fontFamily: "IBM Plex Mono" }} axisLine={false} tickLine={false} tickFormatter={(value: number) => `${value}%`} />}
               <Tooltip cursor={{ stroke: "#64748b", strokeDasharray: "3 3" }} contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 4, fontFamily: "IBM Plex Mono", fontSize: 11 }} labelFormatter={(label) => formatTime(Number(label))} formatter={(value: number, name: string) => {
@@ -389,7 +415,8 @@ function MetricChart({ metric, points, height }: { metric: MetricKey; points: Se
               }} />
               {isFramePipeline && <Line yAxisId="fps" type="monotone" dataKey="renderFpsActive" name="应用渲染" stroke="var(--chart-render)" strokeWidth={2} dot={false} activeDot={{ r: 3, fill: "var(--chart-render)", stroke: "var(--console-background)", strokeWidth: 2 }} isAnimationActive={false} connectNulls={false} />}
               {isFramePipeline && <Line yAxisId="fps" type="monotone" dataKey="renderFpsHeld" name="渲染（空闲保持）" stroke="var(--chart-render)" strokeWidth={1.5} strokeDasharray="5 4" dot={false} activeDot={false} isAnimationActive={false} connectNulls={false} opacity={0.65} />}
-              <Line yAxisId="fps" type="monotone" dataKey={isFramePipeline ? "fps" : "viewValue"} name={isFramePipeline ? "内容呈现" : meta.label} stroke={isFramePipeline ? "var(--chart-fps)" : meta.color} strokeWidth={2} dot={false} activeDot={{ r: 3, fill: isFramePipeline ? "var(--chart-fps)" : meta.color, stroke: "var(--console-background)", strokeWidth: 2 }} isAnimationActive={false} connectNulls={metric !== "memory"} />
+              {androidHasData && <Line yAxisId="fps" type="monotone" data={qnx ? chartData : undefined} dataKey={isFramePipeline ? "fps" : "viewValue"} name={isFramePipeline ? "内容呈现" : qnx ? "Android" : meta.label} stroke={isFramePipeline ? "var(--chart-fps)" : meta.color} strokeWidth={2} dot={false} activeDot={{ r: 3, fill: isFramePipeline ? "var(--chart-fps)" : meta.color, stroke: "var(--console-background)", strokeWidth: 2 }} isAnimationActive={false} connectNulls={metric !== "memory"} />}
+              {qnxHasData && <Line yAxisId="fps" type="linear" data={qnxSeries} dataKey="qnxValue" name="QNX" stroke="#a78bfa" strokeWidth={2} strokeDasharray="5 3" dot={qnxSeries?.length === 1} connectNulls={false} isAnimationActive={false} />}
               {isFramePipeline && <Line yAxisId="jank" type="monotone" dataKey="jank_pct" name="逐帧 Jank" stroke="var(--chart-jank)" strokeWidth={1.5} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} />}
             </LineChart>
           </ResponsiveContainer>
@@ -398,13 +425,41 @@ function MetricChart({ metric, points, height }: { metric: MetricKey; points: Se
     </section>
   );
 }
+
+function QnxGpuChart({ points, height }: { points: QnxPoint[]; height: number }) {
+  const samples = points.filter(point => point.sample_kind === "gpu" || point.gpu_status);
+  const keys = Array.from(new Set(samples.flatMap(point => Object.keys(point.gpu)))).sort();
+  const latest = samples.at(-1);
+  const status = latest?.gpu_status;
+  return <section className="telemetry-panel overflow-hidden rounded-md border border-slate-700/70 bg-slate-900/80" style={{ height }}>
+    <div className="flex items-center justify-between gap-2 px-4 py-3">
+      <h2 className="text-xs font-semibold text-slate-100">QNX GPU 利用率</h2>
+      <span className="text-[11px] text-slate-400">采样窗口均值 · 缺测断线</span>
+    </div>
+    {status && status !== "已采集" && <p className="px-4 text-xs text-slate-400">{status}</p>}
+    {keys.length > 0 ? <div className="h-[calc(100%-59px)]">
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={samples.map(point => ({ ts_ms: point.ts_ms, ...point.gpu }))} margin={{ right: 20, left: -12 }}>
+          <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="2 5" vertical={false} />
+          <XAxis dataKey="ts_ms" type="number" domain={["dataMin", "dataMax"]} tickFormatter={formatTime} minTickGap={46} tick={{ fontSize: 10 }} />
+          <YAxis width={49} domain={[0, 100]} tickFormatter={(value: number) => `${value}%`} tick={{ fontSize: 10 }} />
+          <Tooltip contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)" }}
+            labelFormatter={value => formatTime(Number(value))} formatter={(value: number, key: string) => [formatValue(value, "%"), key]} />
+          <Legend />
+          {keys.map((key, index) => <Line key={key} dataKey={key} stroke={["#22c55e", "#fbbf24", "#38bdf8"][index % 3]}
+            dot={{ r: 3 }} connectNulls={false} isAnimationActive={false} />)}
+        </LineChart>
+      </ResponsiveContainer>
+    </div> : <p className="px-4 py-6 text-xs text-slate-500">{!status && "等待首轮 GPU 采样"}</p>}
+  </section>;
+}
 export default function Home() {
   const [health, setHealth] = useState<Health | null>(null);
   const [devices, setDevices] = useState<Device[]>([]);
   const [selectedSerial, setSelectedSerial] = useState("");
   const [durationMinutes, setDurationMinutes] = useState(60);
   const [intervalMs, setIntervalMs] = useState(2000);
-  const [metrics, setMetrics] = useState<Record<MetricKey, boolean>>({ cpu: true, memory: true, fps: true });
+  const [metrics, setMetrics] = useState<Record<MetricKey | "qnx", boolean>>({ cpu: true, memory: true, fps: true, qnx: false });
   const [surfaceLayer, setSurfaceLayer] = useState("");
   const [layers, setLayers] = useState<string[]>([]);
   const [frameCapability, setFrameCapability] = useState<FrameCapabilities | null>(null);
@@ -417,10 +472,14 @@ export default function Home() {
   const committedCoreRequest = useRef(0);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const { projects, projectId, selectProject, projectError } = useWorkspaceProjects();
+  const [qnxConnection, setQnxConnection] = useState<QnxConnection>();
+  const [qnxData, setQnxData] = useState<QnxData>({ points: [], processes: [] });
   const [session, setSession] = useState<MonitorSession | null>(null);
   const [points, setPoints] = useState<SessionPoint[]>([]);
   const [timelineStart, setTimelineStart] = useState(0);
   const [processMetric, setProcessMetric] = useState<ProcessMetric>("cpu");
+  const [processPlatform, setProcessPlatform] = useState<"android" | "qnx">("android");
+  const [qnxProcessMetric, setQnxProcessMetric] = useState<QnxProcessMetric>("cpu");
   const [processes, setProcesses] = useState<ProcessRow[]>([]);
   const [events, setEvents] = useState<MonitorEvent[]>([]);
   const [loading, setLoading] = useState(false);
@@ -429,8 +488,14 @@ export default function Home() {
   const [historySessions, setHistorySessions] = useState<MonitorSession[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
 
-  const enabledMetrics = useMemo(() => (Object.keys(metrics) as MetricKey[]).filter((metric) => metrics[metric]), [metrics]);
-  const chartHeight = enabledMetrics.length === 1 ? 400 : enabledMetrics.length === 2 ? 278 : 202;
+  const enabledMetrics = useMemo(() => (Object.keys(METRIC_META) as MetricKey[]).filter((metric) => metrics[metric]), [metrics]);
+  const showQnx = session ? Boolean(session.enabled_metrics.qnx) : metrics.qnx;
+  const chartMetrics = (Object.keys(METRIC_META) as MetricKey[]).filter(
+    metric => (session?.enabled_metrics ?? metrics)[metric] || (showQnx && metric !== "fps"),
+  );
+  const chartCount = chartMetrics.length + Number(showQnx);
+  const chartHeight = chartCount === 1 ? 400 : chartCount === 2 ? 278 : 210;
+  const needsAdb = enabledMetrics.length > 0 || (metrics.qnx && qnxConnection?.transport === "adb_ssh");
   const selectedDevice = devices.find((device) => device.serial === selectedSerial);
   const running = session?.state === "running";
   useEffect(() => {
@@ -440,21 +505,63 @@ export default function Home() {
       setSession(null);
       setPoints([]);
       setProcesses([]);
+      setQnxData({ points: [], processes: [] });
       setEvents([]);
     }
   }, [projectId, session?.project_id, session?.state]);
-  const maxTimelineStart = Math.max(0, points.length - CHART_WINDOW_POINTS);
+  const qnxSystemPoints = qnxData.points.filter(point => point.sample_kind !== "gpu");
+  const timelinePoints = points.length ? points : qnxSystemPoints;
+  const maxTimelineStart = Math.max(0, timelinePoints.length - CHART_WINDOW_POINTS);
   const visiblePoints = useMemo(
     () => running ? points : points.slice(timelineStart, timelineStart + CHART_WINDOW_POINTS),
     [points, running, timelineStart],
   );
+  const visibleTimeline = points.length ? visiblePoints
+    : running ? qnxSystemPoints : qnxSystemPoints.slice(timelineStart, timelineStart + CHART_WINDOW_POINTS);
+  const visibleQnx = qnxData.points.filter(point => {
+    if (running) return !points.length || point.ts_ms >= points[0].ts_ms;
+    if (!maxTimelineStart) return true;
+    const start = timelineStart > 0 ? visibleTimeline[0]?.ts_ms ?? -Infinity : -Infinity;
+    const end = timelineStart < maxTimelineStart ? visibleTimeline.at(-1)?.ts_ms ?? Infinity : Infinity;
+    return point.ts_ms >= start && point.ts_ms <= end;
+  });
+  const visibleQnxSystem = visibleQnx.filter(point => point.sample_kind !== "gpu");
+  const rankRows = processPlatform === "android" ? processes : qnxData.processes;
+  const isGrowth = processPlatform === "android" && processMetric === "rss_growth";
+  const rankFormat: ProcessMetric = processPlatform === "android" ? processMetric : qnxProcessMetric === "cpu" ? "cpu" : "rss";
   const activateSession = useCallback((nextSession: MonitorSession) => {
     committedCoreRequest.current = ++coreRequest.current;
     prevSessionState.current = nextSession.state;
     activeSessionIdRef.current = nextSession.session_id;
     setActiveSessionId(nextSession.session_id);
+    setQnxData({ points: [], processes: [] });
     setSession(nextSession);
   }, []);
+
+  useEffect(() => {
+    let disposed = false;
+    setQnxConnection(undefined);
+    requestApi<QnxConnection>(`/api/qnx/projects/${encodeURIComponent(projectId)}`)
+      .then(value => { if (!disposed) setQnxConnection(value); })
+      .catch(() => { if (!disposed) setQnxConnection({ transport: null, config_error: "QNX 配置读取失败" }); });
+    return () => { disposed = true; };
+  }, [projectId]);
+
+  useEffect(() => {
+    if (!activeSessionId || !session?.enabled_metrics.qnx) return;
+    let disposed = false;
+    const refresh = async () => {
+      try {
+        const data = await requestApi<QnxData>(`/api/sessions/${activeSessionId}/qnx?metric=${qnxProcessMetric}&full=${!running}`);
+        if (!disposed && activeSessionIdRef.current === activeSessionId) setQnxData(data);
+      } catch {
+        // Keep the current graph while retrying and let Android refresh independently.
+      }
+    };
+    void refresh();
+    const timer = running ? window.setInterval(refresh, 3000) : undefined;
+    return () => { disposed = true; clearInterval(timer); };
+  }, [activeSessionId, qnxProcessMetric, running, session?.enabled_metrics.qnx]);
   const refreshDevices = useCallback(async () => {
     try {
       const [healthPayload, devicePayload, activePayload] = await Promise.all([
@@ -610,11 +717,11 @@ export default function Home() {
   }, [activeSessionId, refreshSlow, session?.state]);
 
   const startSession = async () => {
-    if (!selectedSerial) {
+    if (needsAdb && !selectedSerial) {
       toast.error("请先连接并授权一台 ADB 设备");
       return;
     }
-    if (!enabledMetrics.length) {
+    if (!enabledMetrics.length && !metrics.qnx) {
       toast.error("请至少启用一项测试");
       return;
     }
@@ -623,7 +730,7 @@ export default function Home() {
       const started = await requestApi<MonitorSession>("/api/sessions", {
         method: "POST",
         body: JSON.stringify({
-          serial: selectedSerial,
+          serial: needsAdb ? selectedSerial : null,
           project_id: projectId,
           duration_seconds: durationMinutes * 60,
           interval_ms: intervalMs,
@@ -737,10 +844,16 @@ export default function Home() {
                 title="采样模块"
                 collapsed={!!collapsed.metrics}
                 onToggle={() => toggleSection("metrics")}
-                right={<span className="font-telemetry text-[10px] text-cyan-200">{enabledMetrics.length}/3 ON</span>}
+                right={<span className="font-telemetry text-[10px] text-cyan-200">{enabledMetrics.length + Number(metrics.qnx)}/4 ON</span>}
               />
               {!collapsed.metrics && <div className="space-y-2">
                 {(Object.keys(METRIC_META) as MetricKey[]).map((metric) => <MetricToggle key={metric} metric={metric} checked={metrics[metric]} onCheckedChange={(checked) => !running && setMetrics((current) => ({ ...current, [metric]: checked }))} />)}
+                <label className="flex items-center justify-between gap-2 rounded-md border border-slate-600/60 px-3 py-2.5">
+                  <span><span className="block text-xs font-medium text-slate-200">QNX 性能</span>
+                    <span className="text-[10px] text-slate-500">{qnxConnection?.transport ? "CPU · sysram · GPU" : qnxConnection?.config_error || "当前项目未配置 QNX"}</span></span>
+                  <Switch aria-label="启用 QNX 性能" checked={running ? Boolean(session?.enabled_metrics.qnx) : metrics.qnx}
+                    disabled={running || (!qnxConnection?.transport && !metrics.qnx)} onCheckedChange={qnx => setMetrics(current => ({ ...current, qnx }))} />
+                </label>
               </div>}
             </section>
 
@@ -791,7 +904,7 @@ export default function Home() {
               {running ? (
                 <Button onClick={() => void stopSession()} disabled={loading} className="h-10 w-full bg-red-400 text-red-950 hover:bg-red-300"><CircleStop size={15} /> {loading ? "正在停止…" : "停止并汇总"}</Button>
               ) : (
-                <Button onClick={() => void startSession()} disabled={loading || !!projectError || !selectedSerial || enabledMetrics.length === 0} className="h-10 w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Play size={15} fill="currentColor" /> {loading ? "正在建立会话…" : "开始连续采样"}</Button>
+                <Button onClick={() => void startSession()} disabled={loading || !!projectError || (needsAdb && !selectedSerial) || (metrics.qnx && !qnxConnection?.transport) || (!enabledMetrics.length && !metrics.qnx)} className="h-10 w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200"><Play size={15} fill="currentColor" /> {loading ? "正在建立会话…" : "开始连续采样"}</Button>
               )}
               <p className="mt-2 text-center font-telemetry text-[10px] text-slate-500">HARD LIMIT · 60 MINUTES</p>
             </div>
@@ -843,13 +956,13 @@ export default function Home() {
           </section>
 
           <section className="space-y-3">
-            <div className="flex items-center justify-between px-1"><div><p className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-cyan-200">Telemetry bands</p><h2 className="mt-1 text-sm font-semibold">{running ? "实时性能轨迹" : "会话性能轨迹"}</h2></div><p className="font-telemetry text-[10px] text-slate-500">WINDOW · {visiblePoints.length}/{points.length || CHART_WINDOW_POINTS}</p></div>
-            {!running && points.length > CHART_WINDOW_POINTS && (
+            <div className="flex items-center justify-between px-1"><div><p className="font-telemetry text-[10px] uppercase tracking-[0.18em] text-cyan-200">Telemetry bands</p><h2 className="mt-1 text-sm font-semibold">{running ? "实时性能轨迹" : "会话性能轨迹"}</h2></div><p className="font-telemetry text-[10px] text-slate-500">WINDOW · {visibleTimeline.length}/{timelinePoints.length || CHART_WINDOW_POINTS}</p></div>
+            {!running && maxTimelineStart > 0 && visibleTimeline.length > 0 && (
               <div className="rounded-sm border border-slate-700/70 bg-slate-900/65 px-4 py-3">
                 <div className="mb-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 font-telemetry text-[10px] text-slate-500 sm:gap-4">
-                  <span className="whitespace-nowrap"><span className="hidden sm:inline">全周期 · </span>{formatTime(points[0].ts_ms)}</span>
-                  <span className="truncate text-center text-cyan-100">当前窗口 {formatTime(visiblePoints[0].ts_ms)} - {formatTime(visiblePoints.at(-1)!.ts_ms)}</span>
-                  <span className="whitespace-nowrap">{formatTime(points.at(-1)!.ts_ms)}</span>
+                  <span className="whitespace-nowrap"><span className="hidden sm:inline">全周期 · </span>{formatTime(timelinePoints[0].ts_ms)}</span>
+                  <span className="truncate text-center text-cyan-100">当前窗口 {formatTime(visibleTimeline[0].ts_ms)} - {formatTime(visibleTimeline.at(-1)!.ts_ms)}</span>
+                  <span className="whitespace-nowrap">{formatTime(timelinePoints.at(-1)!.ts_ms)}</span>
                 </div>
                 <Slider
                   aria-label="浏览完整采样周期"
@@ -862,7 +975,8 @@ export default function Home() {
                 />
               </div>
             )}
-            {enabledMetrics.length > 0 ? enabledMetrics.map((metric) => <MetricChart key={metric} metric={metric} points={visiblePoints} height={chartHeight} />) : <div className="grid h-48 place-items-center rounded-md border border-dashed border-slate-700 bg-slate-900/45 text-center"><div><SlidersHorizontal className="mx-auto mb-2 text-slate-600" size={20} /><p className="text-sm text-slate-400">请启用至少一个采样模块</p></div></div>}
+            {chartMetrics.length > 0 ? chartMetrics.map((metric) => <MetricChart key={metric} metric={metric} points={(session?.enabled_metrics ?? metrics)[metric] ? visiblePoints : []} qnx={showQnx && metric !== "fps" ? visibleQnxSystem : undefined} height={chartHeight} />) : <div className="grid h-48 place-items-center rounded-md border border-dashed border-slate-700 bg-slate-900/45 text-center"><div><SlidersHorizontal className="mx-auto mb-2 text-slate-600" size={20} /><p className="text-sm text-slate-400">请启用至少一个采样模块</p></div></div>}
+            {showQnx && <QnxGpuChart points={visibleQnx} height={chartHeight} />}
           </section>
 
           <section className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_330px]">
@@ -872,7 +986,7 @@ export default function Home() {
                   <p className="font-telemetry text-[10px] uppercase tracking-wider text-slate-500">Process pressure</p>
                   <h2 className="mt-0.5 text-sm font-semibold">应用 / 进程聚合排行</h2>
                 </div>
-                <select
+                {processPlatform === "android" ? <select
                   aria-label="进程排行指标"
                   value={processMetric}
                   onChange={(event) => setProcessMetric(event.target.value as ProcessMetric)}
@@ -882,9 +996,22 @@ export default function Home() {
                   <option value="pss">PSS</option>
                   <option value="rss">RSS</option>
                   <option value="rss_growth">RSS 新增 / 增长</option>
-                </select>
+                </select> : <select aria-label="QNX 进程排行指标" value={qnxProcessMetric}
+                  onChange={event => { setQnxProcessMetric(event.target.value as QnxProcessMetric); setQnxData(current => ({ ...current, processes: [] })); }}
+                  className="rounded-sm border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-slate-300">
+                  <option value="cpu">CPU</option><option value="sysram">sysram</option>
+                </select>}
               </div>
-              {processMetric === "rss_growth" && (
+              <div role="tablist" aria-label="进程排行系统" className="flex gap-1 border-b border-slate-800/70 px-3 py-2">
+                {(["android", "qnx"] as const).map(platform => <button key={platform} type="button" role="tab"
+                  aria-selected={processPlatform === platform}
+                  className={`rounded px-3 py-1.5 text-xs ${processPlatform === platform ? "bg-cyan-300/15 text-cyan-200" : "text-slate-400 hover:bg-slate-800"}`}
+                  onClick={() => setProcessPlatform(platform)}>{platform === "android" ? "Android" : "QNX"}</button>)}
+              </div>
+              {processPlatform === "qnx" && <p className="border-b border-slate-800/70 px-4 py-2 text-xs text-slate-500">
+                {qnxProcessMetric === "cpu" ? "进程 CPU 以单核为 100%，多线程进程可超过 100%。" : "每进程 sysram 用量，来源为 showmem 的 Total mem。"}
+              </p>}
+              {isGrowth && (
                 <p className="border-b border-slate-800/70 px-4 py-2 text-xs text-slate-500">
                   比较相邻有效 RSS 快照，新出现的进程按当次 RSS 计入。
                 </p>
@@ -895,24 +1022,24 @@ export default function Home() {
                     <tr>
                       <th className="px-4 py-2.5 font-medium">Process</th>
                       <th className="px-3 py-2.5 font-medium">PID</th>
-                      <th className="px-3 py-2.5 font-medium">{processMetric === "rss_growth" ? "平均增量" : "Average"}</th>
-                      <th className="px-3 py-2.5 font-medium">{processMetric === "rss_growth" ? "最大增量" : "Peak"}</th>
-                      <th className="px-4 py-2.5 text-right font-medium">{processMetric === "rss_growth" ? "增长次数" : "Samples"}</th>
+                      <th className="px-3 py-2.5 font-medium">{isGrowth ? "平均增量" : "Average"}</th>
+                      <th className="px-3 py-2.5 font-medium">{isGrowth ? "最大增量" : "Peak"}</th>
+                      <th className="px-4 py-2.5 text-right font-medium">{isGrowth ? "增长次数" : "Samples"}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {processes.length ? processes.map((row, index) => (
+                    {rankRows.length ? rankRows.map((row, index) => (
                       <tr key={`${row.process_name}-${row.pid ?? index}`} className="border-t border-slate-800/85 text-xs text-slate-300">
                         <td className="max-w-[260px] truncate px-4 py-3 font-medium text-slate-200">{row.process_name}</td>
                         <td className="font-telemetry px-3 py-3 text-slate-500">{row.pid ?? "—"}</td>
-                        <td className="font-telemetry px-3 py-3 text-cyan-100">{formatProcessValue(row.average, processMetric)}</td>
-                        <td className="font-telemetry px-3 py-3 text-amber-100">{formatProcessValue(row.peak, processMetric)}</td>
+                        <td className="font-telemetry px-3 py-3 text-cyan-100">{formatProcessValue(row.average, rankFormat)}</td>
+                        <td className="font-telemetry px-3 py-3 text-amber-100">{formatProcessValue(row.peak, rankFormat)}</td>
                         <td className="font-telemetry px-4 py-3 text-right text-slate-500">{row.samples}</td>
                       </tr>
                     )) : (
                       <tr>
                         <td colSpan={5} className="px-4 py-9 text-center text-xs text-slate-500">
-                          {processMetric === "rss_growth" ? "至少需要两次 RSS 快照，当前暂无可显示的新增或增长。" : "开始采样后，按所选指标显示进程的平均值与峰值。"}
+                          {isGrowth ? "至少需要两次 RSS 快照，当前暂无可显示的新增或增长。" : processPlatform === "qnx" && !showQnx ? "启用 QNX 性能后采集进程数据。" : "开始采样后，按所选指标显示进程的平均值与峰值。"}
                         </td>
                       </tr>
                     )}
