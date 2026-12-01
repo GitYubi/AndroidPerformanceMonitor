@@ -1472,6 +1472,38 @@ class zlgCan:
                 cycle_time = self._default_period(message, task)
             self._schedule(name, signals, frame, cycle_time * 1_000_000, background=background, send_count=send_count)
 
+    def schedule_node_frame(self, channel, message, raw, payload, brs, interval, count):
+        """Submit an already validated node payload through the normal scheduler."""
+        with self._state_lock:
+            self._require_send_channel(channel)
+            frame = self._message(channel, message, payload.hex(), message.is_fd, brs)
+            values = {signal.name: signal.raw_to_scaled(raw[signal.name], decode_choices=False)
+                      for signal in message.signals if signal.name in raw}
+            self._schedule(message.name, values, frame, interval * 1_000_000, send_count=count)
+
+    def stop_node_frames(self, channel, names):
+        with self._state_lock:
+            keys = [(channel, name) for name in names if (channel, name) in self.thread_messages]
+            restore = (getattr(self._backend, "reapply_periodic_after_slot_stop", False)
+                       and any(isinstance(self.thread_messages[key]["func"], HardwarePeriodicSend)
+                               for key in keys))
+            self._stop_periodic_tasks(keys)
+            if restore:
+                # On USBCANFD-200U, disabling a slot can pause other hardware
+                # slots on the same channel until they are programmed again.
+                for (other_channel, _), task in list(self.thread_messages.items()):
+                    worker = task["func"]
+                    if other_channel == channel and isinstance(worker, HardwarePeriodicSend) and worker.is_alive():
+                        self._set_hardware_periodic(worker.frame, worker.slot, worker.period_ms, enabled=True)
+
+    def node_task_status(self, channel, name):
+        with self._state_lock:
+            task = self.thread_messages.get((channel, name))
+            if task is None:
+                return None, False
+            worker = task["func"]
+            return getattr(worker, "error", None), worker.is_alive()
+
     def send_timed_trigger(self, channel, name, signals, *, can_fd, fd_brs, cycle_time, stop_after):
         """Run a timed trigger and release using the current device send mode."""
         if type(cycle_time) is not int or cycle_time < 1:

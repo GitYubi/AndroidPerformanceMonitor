@@ -53,3 +53,12 @@ class SignalSeriesTests(unittest.TestCase):
         after = self.series(before['latest'], before['session'])
         self.assertNotEqual(after['session'], before['session'])
         self.assertEqual(after['points'], [{'timestamp': 1700000001, 'value': 30.0}])
+
+
+    def test_tx_view_only_returns_echoes(self):
+        self.receive(125)
+        self.receive(500, is_rx=False)
+        self.receive(600, is_rx=False, is_error_frame=True)
+        result = self.service.signal_series('TestSpeed', 'DisplaySpeed', 0, 0, '', 'tx')
+        self.assertEqual(result['direction'], 'tx')
+        self.assertEqual(result['points'], [{'timestamp': 1700000002, 'value': 50.0}])

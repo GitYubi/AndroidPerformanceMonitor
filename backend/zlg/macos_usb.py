@@ -124,6 +124,7 @@ class _RxDecoder:
 class MacUsbCanBackend:
     supports_diagnostics = False
     supports_hardware_periodic = True
+    reapply_periodic_after_slot_stop = True
     periodic_slots = PERIODIC_SLOTS
     max_period_ms = MAX_PERIOD_MS
     continuous_rx = True

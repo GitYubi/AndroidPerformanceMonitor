@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "be14-ibus-vdc",
+      "name": "VDC",
+      "platform": "BE14",
+      "network": "IBUS",
+      "ecu": "VDC",
+      "dbc_key": "80d34833b15b94b064e1b4e895ee46706edd1fe016431a4f4cf0094373cf2d3b",
+      "receive": [
+        "ICC_0x321"
+      ],
+      "transmit": {
+        "VDC_0x2D2": {
+          "initial": {
+            "BDCExtrLampSts": 1
+          },
+          "period_ms": 50,
+          "brs": true
+        }
+      },
+      "rules": [
+        {
+          "id": "headlamp-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-4",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "document": "中控车辆设置功能定义V2.2.1.pdf",
+          "location": "§3.9.3 pp.85–87"
+        },
+        {
+          "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+          "location": "Matrix 124, 619"
+        }
+      ]
+    }
+  ]
+}

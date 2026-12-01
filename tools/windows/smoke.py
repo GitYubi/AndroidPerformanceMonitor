@@ -29,6 +29,36 @@ def fetch(url):
         return response.read()
 
 
+def check_can_example(url: str, root: Path):
+    def post(route, body):
+        request = urllib.request.Request(url + "/api/can/" + route,
+                                         data=json.dumps(body).encode("utf-8"),
+                                         headers={"Content-Type": "application/json"})
+        with HTTP.open(request, timeout=10) as response:
+            return json.load(response)
+
+    example = root / "docs/can-node-simulation"
+    dbc_path = str(example / "BE14-IBUS-VPC-V3.6.dbc")
+    bundle = json.loads((example / "BE14-VDC.nodes.json").read_text(encoding="utf-8"))
+    node = bundle["nodes"][0]
+    loaded = post("dbc/load", {"path": dbc_path})
+    assert loaded["key"] == node["dbc_key"]
+    preview = post("nodes/import/preview", bundle)
+    assert preview["committable"] and not preview["running"]
+    post("nodes/import/commit", {"bundle": bundle, "revision": preview["revision"]})
+    post("open", {"backend": "simulation", "dbc": dbc_path, "channels": [0]})
+    try:
+        active = post("nodes/start", {"id": node["id"], "channel": 0})
+        assert active[0]["runtime"]["state"] == "running"
+        assert len(active[0]["transmit"]) == len(node["transmit"])
+        stopped = post("nodes/stop", {"id": node["id"]})
+        assert stopped[0]["runtime"]["state"] == "stopped"
+        assert post("nodes/export", {"ids": [node["id"]]})["nodes"][0]["dbc_key"] == loaded["key"]
+    finally:
+        post("close", {})
+    print("PASS: bundled BE14 VPC DBC and VDC profile import, start, stop, export")
+
+
 def smoke(archive: Path):
     with tempfile.TemporaryDirectory(prefix="车机 portable ") as directory:
         temp = Path(directory)
@@ -81,6 +111,7 @@ def smoke(archive: Path):
                     assert sessions == {"sessions": []}, sessions
                     assert json.loads(fetch(url + "/api/ui/runs")) == []
                     assert b"<html" in fetch(url + "/fps-probe").lower()
+                    check_can_example(url, root)
                     for path in ["/api/does-not-exist", "/assets/missing.js", "/launcher.py", "/../使用说明.txt", "/%2e%2e/launcher.py"]:
                         try:
                             fetch(url + urllib.parse.quote(path, safe="/%"))

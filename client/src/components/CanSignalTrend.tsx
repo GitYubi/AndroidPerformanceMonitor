@@ -28,7 +28,8 @@ type Message = {
   signals: { name: string; unit: string | null }[];
 };
 type Point = { timestamp: number; value: number };
-type Series = { session: string; latest: number; points: Point[] };
+type Direction = "rx" | "tx";
+type Series = { session: string; latest: number; points: Point[]; direction?: Direction };
 export type SignalSelection = { message: string; signal: string };
 
 function SignalPlot({
@@ -37,10 +38,12 @@ function SignalPlot({
   unit,
   channel,
   connected,
+  direction,
 }: SignalSelection & {
   unit: string | null;
   channel: number;
   connected: boolean;
+  direction: Direction;
 }) {
   const [points, setPoints] = useState<Point[]>([]);
   const [error, setError] = useState("");
@@ -59,6 +62,7 @@ function SignalPlot({
         channel: String(channel),
         after: String(after),
         session,
+        direction,
       });
       try {
         const response = await fetch(
@@ -74,6 +78,8 @@ function SignalPlot({
           );
         if (controller.signal.aborted) return;
         const result = data as Series;
+        if (direction === "tx" && result.direction !== "tx")
+          throw new Error("请重启后端以加载 TX 回显趋势");
         const reset = session !== result.session;
         session = result.session;
         after = result.latest;
@@ -96,7 +102,7 @@ function SignalPlot({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [channel, connected, message, signal]);
+  }, [channel, connected, direction, message, signal]);
 
   const latest = points.at(-1);
   const data = [...points].sort((a, b) => a.timestamp - b.timestamp);
@@ -167,13 +173,13 @@ function SignalPlot({
             className="grid h-full place-items-center text-sm text-muted-foreground"
             role="status"
           >
-            {connected ? "等待所选报文的接收帧" : "请先打开所选 CAN 通道"}
+            {connected ? (direction === "rx" ? "等待所选报文的 RX 帧" : "等待所选报文的 TX 回显") : "请先打开所选 CAN 通道"}
           </div>
         )}
       </div>
       <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
         {connected
-          ? "实时接收 · 最近 600 个采样点"
+          ? `${direction === "rx" ? "RX 接收" : "TX 回显"} · 最近 600 个采样点`
           : "通道已断开 · 已采样数据保留在图中"}
       </p>
     </>
@@ -196,6 +202,7 @@ export default function CanSignalTrend({
   defaultChannel: number;
 }) {
   const [query, setQuery] = useState("");
+  const [direction, setDirection] = useState<Direction>("rx");
   const [selectedChannel, setSelectedChannel] = useState(defaultChannel);
   const channel =
     channels.length && !channels.includes(selectedChannel)
@@ -278,14 +285,23 @@ export default function CanSignalTrend({
             ))}
           </select>
         </label>
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+          方向
+          <select className={control} value={direction}
+            onChange={event => setDirection(event.target.value === "tx" ? "tx" : "rx")}>
+            <option value="rx">RX 接收</option>
+            <option value="tx">TX 回显</option>
+          </select>
+        </label>
       </div>
       {message && signal ? (
         <SignalPlot
-          key={`${catalogKey}:${message.name}:${signal.name}:${channel}`}
+          key={`${catalogKey}:${message.name}:${signal.name}:${channel}:${direction}`}
           message={message.name}
           signal={signal.name}
           unit={signal.unit}
           channel={channel}
+          direction={direction}
           connected={channels.includes(channel)}
         />
       ) : (

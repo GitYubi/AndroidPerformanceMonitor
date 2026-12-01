@@ -11,6 +11,7 @@ from pathlib import Path
 from threading import RLock, Event, Thread
 from collections import deque
 from uuid import uuid4
+from typing import Literal
 from fastapi import APIRouter, HTTPException, Request, UploadFile, File, Query
 from cantools.database.errors import Error as DbcError
 from pydantic import BaseModel, Field
@@ -19,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault('ZCAN_DATA_DIR', str(ROOT / 'data' / 'zcan'))
 from zlg.zlgcan import zlgCan, DBC
 from zlg.wake import resolve_signal_value, encode_wake_message
+from .can_node_config import NodeBundle, ProfileModel, Raw
+from .can_nodes import CanNodes
 
 class CanService:
     def __init__(self):
@@ -28,7 +31,11 @@ class CanService:
         self._pending_close = None
         self._ui_owners = {}
         self._manual_inflight = {}
+        self.nodes = CanNodes(os.environ["ZCAN_DATA_DIR"])
         self.frames = deque(maxlen=10000)
+        self._recent_rx = {}
+        self._rx_expiry = 0.0
+        self.backend = None
         self.seq = 0
         self.receive_session = ''
         self.error = None
@@ -58,6 +65,9 @@ class CanService:
                     raise RuntimeError(f'{error}；{cleanup}') from error
                 raise
             self.device = device
+            self.backend = backend
+            self._recent_rx.clear()
+            self._rx_expiry = 0.0
             self.frames.clear(); self.seq = 0; self.error = None
             self.receive_session = uuid4().hex
             self.stop.clear()
@@ -133,6 +143,13 @@ class CanService:
                 raise ValueError('DBC 文件已改变，请关闭设备并重新加载')
             if profile is None:
                 profile = self.wake_profile()
+            conflicts = []
+            for name in profile:
+                owner = self.nodes.owner(d, channel, name)
+                if owner:
+                    conflicts.append(f"{name} 由节点 {owner.config.name} 发送")
+            if conflicts:
+                raise ValueError(f"通道 {channel} 唤醒冲突：{'；'.join(conflicts)}。请修改报文清单或通道")
             for name in profile:
                 self._check_message_owner(d, (channel, name))
             d.start_wake(channel, profile, background=True, update=update)
@@ -143,7 +160,7 @@ class CanService:
 
     def _receive(self):
         next_health_check = time.monotonic() + 1.0
-        while not self.stop.wait(.05):
+        while not self.stop.wait(.01 if self.nodes.active else .05):
             device = self.device
             if not device:
                 continue
@@ -154,10 +171,17 @@ class CanService:
                         raise ConnectionError('CAN 设备已断开。')
                 frames = device.get_receive_data()
                 with self.lock:
-                    if self.device is device:
+                    if self.device is device and not self.stop.is_set():
+                        batch = []
                         for frame in frames:
                             self.seq += 1
-                            self.frames.append({'sequence': self.seq, **frame})
+                            batch.append({'sequence': self.seq, **frame})
+                        self.frames.extend(batch)
+                        now = time.monotonic()
+                        if self.backend != "simulation":
+                            self._observe_rx(batch, now)
+                        if self.nodes.active:
+                            self.nodes.dispatch(device, batch, now)
             except Exception as exc:
                 with self.lock:
                     if self.device is device:
@@ -169,7 +193,18 @@ class CanService:
                             self.error = f'{exc}；{close_exc}'
                 return
 
+    def _observe_rx(self, frames, now):
+        if now >= self._rx_expiry:
+            self._recent_rx = {key: observed for key, observed in self._recent_rx.items()
+                               if now - observed <= 1}
+            self._rx_expiry = now + 1
+        for frame in frames:
+            if frame["is_rx"] and not frame["is_error_frame"] and not frame["is_remote_frame"]:
+                key = (frame["channel"], frame["arbitration_id"], frame["is_extended_id"])
+                self._recent_rx[key] = now
+
     def _close_device(self, device):
+        self.nodes.before_close()
         self._ui_owners.clear()
         self._manual_inflight.clear()
         try:
@@ -180,6 +215,7 @@ class CanService:
             raise RuntimeError(self.error) from exc
         else:
             self._pending_close = None
+            self.nodes.after_close()
         finally:
             self.device = None
 
@@ -201,7 +237,59 @@ class CanService:
         if self.device is None or self.stop.is_set(): raise ValueError('请先打开设备')
         return self.device
 
-    def signal_series(self, message, signal, channel, after, session):
+    def verify_node_dbc(self):
+        if not self.dbc_path or not self.dbc_key:
+            raise ValueError("请先加载节点配置对应的 DBC")
+        if hashlib.sha256(self.dbc_path.read_bytes()).hexdigest() != self.dbc_key:
+            raise ValueError("DBC 文件已改变，请重新加载")
+
+    def node_profiles(self):
+        with self.lock:
+            return self.nodes.snapshot()
+
+    def export_nodes(self, ids):
+        with self.lock:
+            return self.nodes.export(ids)
+
+    def preview_nodes(self, bundle):
+        with self.lock:
+            self.verify_node_dbc()
+            with DBC(str(self.dbc_path)) as dbc:
+                return self.nodes.preview(bundle, self.dbc_key, dbc)[1]
+
+    def commit_nodes(self, bundle, revision):
+        with self.lock:
+            self.verify_node_dbc()
+            with DBC(str(self.dbc_path)) as dbc:
+                return self.nodes.commit(bundle, self.dbc_key, dbc, revision)
+
+    def node_initial_values(self, node_id):
+        with self.lock:
+            self.verify_node_dbc()
+            with DBC(str(self.dbc_path)) as dbc:
+                return self.nodes.initial_values(node_id, self.dbc_key, dbc)
+
+    def save_node_initial_values(self, node_id, revision, changes):
+        with self.lock:
+            self.verify_node_dbc()
+            with DBC(str(self.dbc_path)) as dbc:
+                return self.nodes.update_initial_values(node_id, self.dbc_key, dbc, revision, changes)
+
+    def start_node(self, node_id, channel):
+        with self.lock:
+            device = self.require()
+            self.verify_node_dbc()
+            self.nodes.start(node_id, channel, device, self.dbc_key,
+                             self._manual_inflight, self._ui_owners, self._recent_rx)
+            return self.nodes.snapshot()
+
+    def stop_node(self, node_id):
+        with self.lock:
+            if node_id in self.nodes.active:
+                self.nodes.stop(node_id, self.require())
+            return self.nodes.snapshot()
+
+    def signal_series(self, message, signal, channel, after, session, direction="rx"):
         with self.lock:
             device = self.require()
             if channel not in device.channels:
@@ -218,7 +306,7 @@ class CanService:
                 and frame['channel'] == channel
                 and frame['arbitration_id'] == definition.frame_id
                 and frame['is_extended_id'] == definition.is_extended_frame
-                and frame['is_rx']
+                and frame['is_rx'] == (direction == 'rx')
                 and not frame['is_error_frame']
                 and not frame['is_remote_frame']
             ]
@@ -234,7 +322,7 @@ class CanService:
                 points.append({'timestamp': frame['timestamp'], 'value': value})
                 if len(points) == 600:
                     break
-        return {'session': current_session, 'latest': latest, 'points': points[::-1]}
+        return {'session': current_session, 'latest': latest, 'points': points[::-1], 'direction': direction}
 
     def status(self):
         d = self.device
@@ -242,7 +330,7 @@ class CanService:
         with d._state_lock:
             tasks = [{'channel': ch, 'name': name, 'signals': task['data'], 'active': task['func'].is_alive(), 'wake': bool(task.get('wake')), 'error': getattr(task['func'], 'error', None)} for (ch, name), task in d.thread_messages.items()]
             wake_active = any(task['wake'] and task['active'] for task in tasks)
-        return {'open': True, 'channels': list(d.channels), 'recording': d.custom_log is not None, 'tasks': tasks, 'error': self.error or d.receive_error, 'hardware_periodic': d.hardware_periodic, 'wake_active': wake_active, 'dbc_path': str(self.dbc_path or '')}
+        return {'open': True, 'backend': self.backend, 'channels': list(d.channels), 'recording': d.custom_log is not None, 'tasks': tasks, 'error': self.error or d.receive_error, 'hardware_periodic': d.hardware_periodic, 'wake_active': wake_active, 'dbc_path': str(self.dbc_path or '')}
 
     def _ui_message(self, device, options):
         if options['dbcKey'] != self.dbc_key:
@@ -256,6 +344,9 @@ class CanService:
             raise ValueError(f'当前 DBC 中没有报文 {name}') from exc
 
     def _check_message_owner(self, device, key, owner=None, *, ui=False):
+        node = self.nodes.owner(device, *key)
+        if node:
+            raise ValueError(f'通道 {key[0]} 的 {key[1]} 正由仿真节点 {node.config.name} 占用，请先关闭该节点')
         current = self._ui_owners.get(key)
         if current is not None and current is not owner:
             raise ValueError(f'通道 {key[0]} 的 {key[1]} 正由其他 UI 用例发送')
@@ -450,8 +541,9 @@ def frames(request: Request, after: int = 0):
 
 @router.get('/signal-series')
 def signal_series(request: Request, message: str, signal: str, channel: int = 0,
-                  after: int = Query(default=0, ge=0), session: str = ''):
-    return call(service(request).signal_series, message, signal, channel, after, session)
+                  after: int = Query(default=0, ge=0), session: str = '',
+                  direction: Literal['rx', 'tx'] = 'rx'):
+    return call(service(request).signal_series, message, signal, channel, after, session, direction)
 @router.post('/record/start')
 def record_start(p: Record, request: Request):
     if p.name and Path(p.name).name != p.name: raise HTTPException(400,'文件名无效')
@@ -527,3 +619,65 @@ def import_wake_profile(request: Request, file: UploadFile = File(...)):
             raise ValueError('唤醒配置格式无效')
         return s.save_wake_profile(profile)
     return call(load)
+
+class NodeImport(BaseModel):
+    bundle: NodeBundle
+    revision: str
+
+
+class NodeExport(BaseModel):
+    ids: list[str] | None = None
+
+
+class NodeStart(BaseModel):
+    id: str
+    channel: int = Field(strict=True, ge=0)
+
+
+class NodeStop(BaseModel):
+    id: str
+
+
+@router.get('/nodes')
+def node_profiles(request: Request):
+    return call(service(request).node_profiles)
+
+
+@router.post('/nodes/import/preview')
+def preview_nodes(bundle: NodeBundle, request: Request):
+    return call(service(request).preview_nodes, bundle)
+
+
+@router.post('/nodes/import/commit')
+def commit_nodes(p: NodeImport, request: Request):
+    return call(service(request).commit_nodes, p.bundle, p.revision)
+
+
+@router.post('/nodes/export')
+def export_nodes(p: NodeExport, request: Request):
+    return call(service(request).export_nodes, p.ids)
+
+
+@router.post('/nodes/start')
+def start_node(p: NodeStart, request: Request):
+    return call(service(request).start_node, p.id, p.channel)
+
+
+@router.post('/nodes/stop')
+def stop_node(p: NodeStop, request: Request):
+    return call(service(request).stop_node, p.id)
+
+class NodeInitialValues(ProfileModel):
+    id: str
+    revision: str
+    changes: dict[str, dict[str, Raw | str | None]]
+
+
+@router.get('/nodes/initial')
+def node_initial_values(request: Request, id: str):
+    return call(service(request).node_initial_values, id)
+
+
+@router.post('/nodes/initial')
+def save_node_initial_values(p: NodeInitialValues, request: Request):
+    return call(service(request).save_node_initial_values, p.id, p.revision, p.changes)

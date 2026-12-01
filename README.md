@@ -98,6 +98,8 @@ Windows 构建主机可将 `python3` 换成 `py -3.12`。打包脚本从官方�
 Midscene / Sharp 后启动服务；在其他系统使用开发虚拟环境，仅验证服务与启动行为。
 实际 USB 采样需在 Windows 测试机上连接车机验证。用户操作说明也包含在 ZIP 中。
 
+便携包附带 BE14 IBUS VPC 网段的 VDC 节点仿真实例，包含匹配 DBC 和可直接导入的节点配置。 [实例说明](docs/can-node-simulation/README.md)
+
 ## 配置方式
 
 ### 1. 环境变量

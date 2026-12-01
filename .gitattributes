@@ -1,0 +1,2 @@
+# Node configuration fingerprints use the exact bundled DBC bytes.
+docs/can-node-simulation/BE14-IBUS-VPC-V3.6.dbc -text

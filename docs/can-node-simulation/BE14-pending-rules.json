@@ -1,0 +1,165 @@
+{
+  "status": "待补协议或状态源",
+  "rules": [
+    {
+      "id": "Drvr-bed-resume",
+      "message": "ICC_0x321",
+      "match": {
+        "DrvrSeatBedModSwt": 5
+      },
+      "actions": [
+        {
+          "message": "VDC_DSMC_0x325",
+          "values": {
+            "DrvrSeatBedPauseSts": 4
+          }
+        }
+      ],
+      "sources": [
+        {
+          "document": "中控车辆设置功能定义V2.2.1.pdf",
+          "location": "§3.1.6 p.19"
+        },
+        {
+          "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+          "location": "Matrix 613, 1476"
+        }
+      ],
+      "when": {
+        "VDC_DSMC_0x325": {
+          "DrvrSeatBedPauseSts": 1
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "section": "3.1.3–3.1.4",
+      "feature": "座椅位置按账号保存与恢复",
+      "input": [
+        "ICC_0x31F.ICCloginUID",
+        "ICC_0x321.DrvrSeatMemBtn1–3",
+        "ICC_0x321.PassSeatMemBtn1–3"
+      ],
+      "output": [
+        "VDC_DSMC_0x325",
+        "VDC_DSMC_0x51C",
+        "VDC_DSMC_0x3EA",
+        "VDC_DSMC_0x3EB"
+      ],
+      "required": "确认账号切换后共享或独立的记忆状态、坐标持久化规则及中断时机。"
+    },
+    {
+      "section": "3.1.6–3.1.7",
+      "feature": "座椅放平限制及失败",
+      "input": [
+        "ICC_0x321.DrvrSeatBedModSwt",
+        "ICC_0x321.PassSeatBedModSwt",
+        "ICC_0x321.FronSeatBedModSwt"
+      ],
+      "output_values": {
+        "DrvrSeatBedStsFb": {
+          "seat_occupied": 4,
+          "not_park": 5
+        }
+      },
+      "required": "台架提供实际档位、座椅占用和动作中止条件。继续分支的原始 0x4 见 rules。"
+    },
+    {
+      "section": "3.1.12–3.1.14",
+      "feature": "一键四座、五座和复位",
+      "required": "PDF 对应步骤和信号表为空，需补车型功能定义。"
+    },
+    {
+      "section": "3.3.4",
+      "feature": "后视镜位置记忆",
+      "input": [
+        "ICC_0x31F.ICCloginUID",
+        "ICC_0x321.MirrSelectedSwt",
+        "ICC_0x321.ICCMirrRevDownClose",
+        "ICC_0x321.DrvrSeatMemBtn1–3"
+      ],
+      "output": [
+        "VDC_0x2D2.MirrRevDownTip",
+        "VDC_0x2D2.MirrRevDownSts",
+        "VDC_DSMC_0x325.DrvrSeatMemStsAndMsg"
+      ],
+      "required": "复用座椅账号和槽位，增加真实倒挡与实体按键状态。"
+    },
+    {
+      "section": "3.6.1",
+      "feature": "全窗全开、全关、透气",
+      "input_raw": {
+        "ICC_0x321.WinModSet": {
+          "close": 1,
+          "open": 2,
+          "vent": 3
+        }
+      },
+      "output": [
+        "VDC_0x2D0.BDCFrntLeWinPosn",
+        "VDC_0x2D0.BDCFrntRiWinPosn",
+        "VDC_0x2D0.BDCReLeWinPosn",
+        "VDC_0x2D0.BDCReRiWinPosn"
+      ],
+      "required": "确认全开与全关对应哪端窗位、透气目标和是否需要位移或防夹时序。"
+    },
+    {
+      "section": "3.7.1",
+      "feature": "进入雨刮维修模式",
+      "input": [
+        "ICC_0x321.WiprMntnModSwt",
+        "ICC_0x321.ReWiprMntnModSwt"
+      ],
+      "required": "确认测试车型后雨刮配置及 P 档、速度、舱盖、雨刮静止的状态源。"
+    },
+    {
+      "section": "3.7.3–3.7.4",
+      "feature": "开启喷嘴或前风挡加热",
+      "input": [
+        "ICC_0x321.FrNozzleHeatCmd",
+        "ICC_0x321.FrWinHeatCmd"
+      ],
+      "required": "确认规范引用的使能条件、禁用时反馈和预定超时。"
+    },
+    {
+      "section": "3.8.2",
+      "feature": "后备箱解锁",
+      "input_raw": {
+        "ICC_0x321.PtmOperSwt": 4
+      },
+      "required": "规范未说明 ICC 可观察的结果帧，需给出反馈信号或明确为仅记录请求的场景。"
+    },
+    {
+      "section": "3.9.4",
+      "feature": "后雾灯开启",
+      "input_raw": {
+        "ICC_0x321.ReFogLiReq": 1
+      },
+      "output": "VDC_0x2F1.RearFogSts",
+      "pdf_prose_raw": 1,
+      "pdf_table_and_matrix_raw": 2,
+      "required": "确认开启反馈采用正文还是枚举表。"
+    },
+    {
+      "section": "3.10.1–3.10.4",
+      "feature": "宠物模式开启、维持及告警",
+      "input_raw": {
+        "ICC_0x377.ICC_PetsModBtn": 1
+      },
+      "output": [
+        "VCU_0x347.VCU_PetsModReqFlg",
+        "VCU_0x347.VCU_PetsModFobdReason",
+        "VCU_0x347.VCU_PetsModWarn",
+        "VDC_0x2D2.RainWinClsSts"
+      ],
+      "required": "确认台架可用 SOC、档位、整车故障、空调状态、温度和窗位来源，定义开启失败及恢复。"
+    },
+    {
+      "section": "智能远光 台架补充",
+      "feature": "智能远光开关回弹",
+      "input_candidate": "ICC_0x3FE.HmaSwt",
+      "required": "BE14 矩阵第 791 行只有请求候选。用户操作后 CAN0 该值仍为 0，待确认可用条件、协议及明确设置反馈。不要用 PBM_0x186.HbaActv 或 HbaAvl，它们是制动辅助。"
+    }
+  ]
+}

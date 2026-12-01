@@ -9,6 +9,7 @@ import type {
 import { getCanSection } from "@/lib/canNavigation";
 import { useSearchParams } from "wouter";
 import { toast } from "sonner";
+import CanNodeSimulation from "@/components/CanNodeSimulation";
 import CanSignalTrend, {
   type SignalSelection,
 } from "@/components/CanSignalTrend";
@@ -31,6 +32,7 @@ type Task = {
 };
 type Status = {
   open: boolean;
+  backend?: string;
   channels?: number[];
   recording?: boolean;
   hardware_periodic?: boolean;
@@ -566,10 +568,11 @@ export default function CanBus() {
             <select
               aria-label="设备后端"
               className={field}
-              value={backend}
+              value={status.open ? status.backend || backend : backend}
               disabled={status.open}
               onChange={e => { setBackend(e.target.value); setChannel(0); }}
             >
+              <option value="simulation">模拟</option>
               <option value="mac-usb">Mac USB</option>
               <option value="hardware">周立功</option>
               <option value="hirain">经纬恒润</option>
@@ -616,6 +619,9 @@ export default function CanBus() {
           >
             {error || status.error}
           </p>
+        )}
+        {section === "nodes" && (
+          <CanNodeSimulation request={request} channels={status.channels || []} dbcKey={catalog?.key} />
         )}
         {(section === "send" || section === "wake") && (
           <div className="grid h-[650px] min-h-0 grid-cols-1 grid-rows-[150px_minmax(0,1fr)] gap-3 md:h-[clamp(390px,calc(100dvh-155px),640px)] md:grid-cols-[clamp(180px,24%,260px)_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">

@@ -40,6 +40,13 @@ RUNTIMES = [
 PYTHON_SOURCE_DIRS = ("app", "zlg", "Functional", "can_adapters")
 REQUIRED_PROJECT_FILES = (
     "backend/config/Example.dbc",
+    "docs/can-node-simulation/BE14-IBUS-VPC-V3.6.dbc",
+    "docs/can-node-simulation/BE14-VDC.nodes.json",
+    "docs/can-node-simulation/BE14-VDC-headlamp.nodes.json",
+    "docs/can-node-simulation/BE14-VDC-control-feedback-fix.nodes.json",
+    "docs/can-node-simulation/BE14-VDC-signal-index.json",
+    "docs/can-node-simulation/BE14-pending-rules.json",
+    "docs/can-node-simulation/README.md",
     "backend/vendor/scrcpy/LICENSE",
     "backend/vendor/scrcpy/README.md",
     "backend/vendor/scrcpy/scrcpy-server-v3.3.4",

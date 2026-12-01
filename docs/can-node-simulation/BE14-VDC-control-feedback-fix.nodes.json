@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "be14-ibus-vdc",
+      "name": "VDC",
+      "platform": "BE14",
+      "network": "IBUS",
+      "ecu": "VDC",
+      "dbc_key": "80d34833b15b94b064e1b4e895ee46706edd1fe016431a4f4cf0094373cf2d3b",
+      "sources": [
+        {
+          "document": "中控车辆设置功能定义V2.2.1.pdf",
+          "location": "第 3 章，详见覆盖核对记录"
+        },
+        {
+          "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+          "location": "Matrix 与 Msg List"
+        }
+      ],
+      "receive": [
+        "ICC_0x321"
+      ],
+      "transmit": {
+        "VDC_0x2D2": {
+          "initial": {},
+          "period_ms": 50,
+          "brs": true
+        }
+      },
+      "rules": [
+        {
+          "id": "speed-roof-close-1",
+          "message": "ICC_0x321",
+          "match": {
+            "SpeedRcmClsSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SpeedRcmClsSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 台架补充"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 120, 562"
+            }
+          ]
+        },
+        {
+          "id": "speed-roof-close-2",
+          "message": "ICC_0x321",
+          "match": {
+            "SpeedRcmClsSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SpeedRcmClsSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 台架补充"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 120, 562"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-4",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "follow-me-home-7",
+          "message": "ICC_0x321",
+          "match": {
+            "FolwMeHomeSet": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FolwMeHomeSts": 7
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.1 pp.83–85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 105, 650"
+            },
+            {
+              "document": "vdc-rebound-icc-requests.json",
+              "location": "CAN0 ICC_0x321 FolwMeHomeSet=0x7"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

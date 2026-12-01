@@ -130,6 +130,30 @@ class MacUsbWireTests(unittest.TestCase):
             finally:
                 device.close()
 
+    def test_stopping_node_reapplies_live_slots_on_the_same_channel(self):
+        backend = self.periodic_backend()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"ZCAN_DATA_DIR": directory}), \
+                patch("zlg.zlgcan.open_backend", return_value=backend):
+            device = zlgCan(0, str(ROOT / "config" / "Example.dbc"), hardware_periodic=True)
+            try:
+                device.chn_open(0)
+                device.chn_open(1)
+                device.single_send(0, "TestClassicA", {"Value": 9}, can_fd=False, cycle_time=50)
+                device.single_send(0, "TestButtons", {"PressA": 1}, cycle_time=50)
+                device.single_send(0, "TestClassicB", {"Value": 1}, can_fd=False, cycle_time=100)
+                device.single_send(1, "TestClassicA", {"Value": 3}, can_fd=False, cycle_time=50)
+                backend._command.reset_mock()
+
+                device.stop_node_frames(0, ["TestButtons", "TestClassicB"])
+                updates = [(channel, unpack_from("<IHBB", payload)) for opcode, channel, payload
+                           in (entry.args for entry in backend._command.call_args_list) if opcode == 0x16]
+                self.assertEqual(updates, [(0, (500, 0, 1, 0)), (0, (1000, 0, 2, 0)), (0, (500, 0, 0, 1))])
+                self.assertEqual(device.periodic_payload("TestClassicA", 0)[0], 9)
+                self.assertEqual(device.periodic_payload("TestClassicA", 1)[0], 3)
+                self.assertIsNone(device.periodic_payload("TestButtons", 0))
+            finally:
+                device.close()
+
     def test_wake_update_programs_new_slot_without_rewriting_unchanged_or_manual_tasks(self):
         backend = self.periodic_backend()
         backend.periodic_slots = 3
