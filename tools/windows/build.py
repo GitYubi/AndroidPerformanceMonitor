@@ -42,6 +42,7 @@ REQUIRED_PROJECT_FILES = (
     "backend/config/Example.dbc",
     "docs/can-node-simulation/BE14-IBUS-VPC-V3.6.dbc",
     "docs/can-node-simulation/BE14-VDC.nodes.json",
+    "docs/can-node-simulation/BE14-VDC-bench.nodes.json",
     "docs/can-node-simulation/BE14-VDC-headlamp.nodes.json",
     "docs/can-node-simulation/BE14-VDC-control-feedback-fix.nodes.json",
     "docs/can-node-simulation/BE14-VDC-signal-index.json",

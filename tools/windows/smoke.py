@@ -39,7 +39,7 @@ def check_can_example(url: str, root: Path):
 
     example = root / "docs/can-node-simulation"
     dbc_path = str(example / "BE14-IBUS-VPC-V3.6.dbc")
-    bundle = json.loads((example / "BE14-VDC.nodes.json").read_text(encoding="utf-8"))
+    bundle = json.loads((example / "BE14-VDC-bench.nodes.json").read_text(encoding="utf-8"))
     node = bundle["nodes"][0]
     loaded = post("dbc/load", {"path": dbc_path})
     assert loaded["key"] == node["dbc_key"]

@@ -16,7 +16,7 @@ USB 驱动取决于车机厂商；若设备不出现，请安装厂商驱动并�
 将其放在 backend\zlgcan_x64\，主 DLL 为 zlgcan.dll。自检会报告此可选文件是否存在。
 
 VPC 节点仿真实例位于 docs\can-node-simulation\。在「总线控制」加载同目录的
-BE14-IBUS-VPC-V3.6.dbc，再在「节点仿真」导入 BE14-VDC.nodes.json 并确认预览。
+BE14-IBUS-VPC-V3.6.dbc，再在「节点仿真」导入 BE14-VDC-bench.nodes.json 并确认预览。
 导入后节点默认关闭。选择模拟设备可离线检查，连接台架后可逐个启用节点。
 
 默认地址：http://127.0.0.1:8090。

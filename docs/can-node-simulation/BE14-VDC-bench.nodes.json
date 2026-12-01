@@ -1,0 +1,6889 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "be14-ibus-vdc",
+      "name": "VDC",
+      "platform": "BE14",
+      "network": "IBUS",
+      "ecu": "VDC",
+      "dbc_key": "80d34833b15b94b064e1b4e895ee46706edd1fe016431a4f4cf0094373cf2d3b",
+      "receive": [
+        "ICC_0x321",
+        "ICC_0x377",
+        "ICC_0x3FE"
+      ],
+      "transmit": {
+        "VDC_0x2D2": {
+          "initial": {
+            "BDCExtrLampSts": 1,
+            "VehSpdLockSts": 3,
+            "FolwMeHomeSts": 0,
+            "FrWinHeatSt": 0,
+            "FrNozzleHeatSt": 0,
+            "TurnLiFlashFrqSts": 1,
+            "CutOffUnlckDoorSetFb": 1,
+            "RainWinClsSts": 1,
+            "MirrFadeSts": 1,
+            "FrWinAutoHeatFB": 0,
+            "FrNozzleAutoHeatFB": 0,
+            "ReLeLockWinSts": 0,
+            "ReRiLockWinSts": 0,
+            "LockWinClsSts": 1,
+            "SpeedRcmClsSts": 1,
+            "RemWinDownSts": 1,
+            "RemWinRiseSts": 1,
+            "ReWinCtrFreSts": 1,
+            "LockSoundSwtFb": 0,
+            "SearchModeFb": 0,
+            "LampEnergySaveSwtEna": 0,
+            "MirrRevDownTip": 1,
+            "MirrSelectedSwtFB": 0,
+            "DaytiRunngLampSwtSts": 1,
+            "AutoUnfoldReMirrSetSts": 0,
+            "RearSeatWelSwtSts": 0,
+            "MirrRevDownSts": 1,
+            "SeatWelSts": 1,
+            "ELWelEffSts": 0,
+            "LockAutoClsSunSSwtFb": 0,
+            "DoorUnlockSetFb": 1,
+            "MirrMem2memsts": 0,
+            "MirrMem1memsts": 0,
+            "MirrMem2memTip": 0,
+            "MirrMem1memTip": 0,
+            "MirrMem3memsts": 0,
+            "MirrMem3memTip": 0,
+            "SteWhlheatFail": 0,
+            "SteerWhlHeatSts": 0,
+            "ReWiprMntnModSts": 1,
+            "FrntWiprMntnSts": 1,
+            "RiMirrSelFb": 0,
+            "LeMirrSelFb": 0,
+            "SteWhlHeatWireFail": 0,
+            "SteWhlNTCFail": 0,
+            "HiLoBeamBriAdstEna": 0,
+            "BDCHeadlightHeighAdstSts": 1,
+            "BCM_LiLanguage": 1,
+            "OpenDoorLiLanguageEnaSts": 0
+          },
+          "period_ms": 50,
+          "brs": true
+        },
+        "VDC_0x2F1": {
+          "initial": {
+            "TrOpenStsSwt": 0,
+            "ReLeDoorOpenStsSwt": 0,
+            "PassDoorOpenStsSwt": 0,
+            "DrvrDoorOpenStsSwt": 0,
+            "HoodLidOpenStsSwt": 0,
+            "ReRiDoorOpenStsSwt": 0,
+            "BdcSentiWarningSts": 0,
+            "VehicleCeremonyCmd": 0,
+            "WipeLevelFB": 1,
+            "FrntWshrWiprSts": 0,
+            "FrntWiprSts": 0,
+            "VDC_CSFctModSts": 0,
+            "WashCarModAutoWiprSts": 2,
+            "WiprMntnModSts": 0,
+            "TurnRiFailrSts": 0,
+            "TurnLeFailrSts": 0,
+            "RePosnLampFailrSts": 0,
+            "FrntPosnLampFailrSts": 0,
+            "ExtrLampSwt": 0,
+            "HzrdLiSwt": 0,
+            "TurnLampSwt": 0,
+            "FrntFogLampSwt": 0,
+            "FrntLeFogLiCmd": 0,
+            "ReBrkLampFailrSts": 0,
+            "HiBeamSwt": 0,
+            "ReFogLampSwt": 0,
+            "FrntLeLoBeamCmdOutp": 0,
+            "ReFogLiCmd": 0,
+            "FrntRiFogLiCmd": 0,
+            "RearFogSts": 0,
+            "FrntLePosnLampCmd": 0,
+            "FrntRiHiBeamCmdOutp": 0,
+            "FrntLeHiBeamCmdOutp": 0,
+            "FrntRiLoBeamCmdOutp": 0,
+            "TopLiDelayOFFSts": 0,
+            "ReRiPosnLampCmd": 0,
+            "FrntRiPosnLampCmd": 0,
+            "ReLePosnLampCmd": 0,
+            "HzrdLiSwtFltSts": 0,
+            "ReRiTurnLiCmd": 0,
+            "FrntRiTurnLiCmd": 0,
+            "ReLeTurnLiCmd": 0,
+            "FrntLeTurnLiCmd": 0,
+            "ReLeBrkLampCmd": 0,
+            "CentrHiMntdBrkLampCmd": 0,
+            "ReRiTurnLiFailrSts": 0,
+            "FrntRiTurnLiFailrSts": 0,
+            "ReLeTurnLiFailrSts": 0,
+            "FrntLeTurnLiFailrSts": 0,
+            "ReRiBrkLampCmd": 0,
+            "licenseLampCmd": 0,
+            "FrntRiHiBeamFailrSts": 0,
+            "FrntLeHiBeamFailrSts": 0,
+            "FrntRiLoBeamFailrSts": 0,
+            "FrntLeLoBeamFailrSts": 0,
+            "ReFogLiFailrSts": 0,
+            "FrntRiFogLiFailrSts": 0,
+            "RvsLampFailrSts": 0,
+            "ReRiBrkLampFailrSts": 0,
+            "ReLeBrkLampFailrSts": 0,
+            "CentrHiMntdBrkLampFailrSts": 0,
+            "ReRiPosnLampFailrSts": 0,
+            "FrntRiPosnLampFailrSts": 0,
+            "ReLePosnLampFailrSts": 0,
+            "FrntLePosnLampFailrSts": 0,
+            "FrntThrPosnAutoSts": 0,
+            "FrntLeFogLiFailrSts": 0,
+            "ExtrAmbLampFailrSts": 0,
+            "PuddleLampFailrSts": 0,
+            "licenseLampFailrSts": 0,
+            "FrntRiCornrgLampFailrSts": 0,
+            "FrntLeCornrgLampFailrSts": 0,
+            "FrntRiDaytiRunngLampFailrSts": 0,
+            "FrntLeDaytiRunngLampFailrSts": 0,
+            "AutoCloTurLamConCmd": 0,
+            "AutoCloTurLamSta": 0,
+            "SwtBacklightLedCmd": 3,
+            "PosnLiOnWarn": 0,
+            "TurnLiFctIndcr": 0,
+            "HoodAjarSts": 0,
+            "ElecReviewMirrFoldCmd": 0,
+            "VehHornCmd": 0,
+            "VehHornSwt": 0,
+            "WinDefrstCmd": 0,
+            "ElecReviewmirroUnoldCmd": 0,
+            "FuLidSts": 0,
+            "FLDoorAjarSts": 0,
+            "AutoLightSts": 0,
+            "BdcVehMod": 0,
+            "TrunkAjarSts": 0,
+            "RRDoorAjarSts": 0,
+            "RLDoorAjarSts": 0,
+            "FRDoorAjarSts": 0,
+            "ThirdPassSeatWarnLamp": 0,
+            "ThirdDrvSeatWarnLamp": 0,
+            "BCMOdoCntr": 0,
+            "BcmOdoTotDst": 0,
+            "BcmOdoOffs": 0,
+            "PiATWSBefore": 0,
+            "BcmOdoRstCntr": 0,
+            "BcmOdoTotDstVld": 0,
+            "ReMdPosnLampFailrSts": 0,
+            "DTIS_brightnessfeedback1": 0,
+            "DTIS_S2": 0,
+            "DTIS_S1": 0,
+            "DTIS_S3": 0,
+            "DTIS_brightnessfeedback2": 0,
+            "FHL_LtchStsIndcn": 0,
+            "FHL_TrSwtStsIndcn": 1,
+            "FHL_SysFltIndcn": 0,
+            "FrntThrPosnFailrSts": 0,
+            "FrntThrPosnLampCmd": 0,
+            "ChildLockInp_R": 0,
+            "ChildLockInp_L": 0,
+            "ChildLockWarning_R": 0,
+            "ChildLockWarning_L": 0
+          },
+          "period_ms": 50,
+          "brs": true
+        },
+        "VDC_DSMC_0x325": {
+          "initial": {
+            "DrvrSeatPosnMemSwtSts": 0,
+            "DrvrSeatBRAdjSwtSts": 0,
+            "DrvrSeatLenAdjSwtSts": 0,
+            "DrvrSeatHeiAdjSwtSts": 0,
+            "DrvrSeatCushAdjCmd": 0,
+            "DrvrSeatCushAdjSwtSts": 0,
+            "DrvrSeatMem3memsts": 0,
+            "DrvrSeatMem2memsts": 0,
+            "DrvrSeatMem1memsts": 0,
+            "DrvrSeatHeiAdjCmd": 0,
+            "DrvrSeatPosnMemSetSwtSts": 0,
+            "DrvrSeatMemTip": 0,
+            "FronSeatBedPauseSts": 0,
+            "FronSeatBedModSts": 0,
+            "DrvrSeatBedPauseSts": 0,
+            "DrvrSeatBRAdjCmd": 0,
+            "DrvrSeatLenAdjCmd": 0,
+            "DrvrSeatCushAdjFb": 0,
+            "DrvrSeatBRAdjFb": 0,
+            "DrvrSeatLenAdjFb": 0,
+            "DrvrSeatHeiAdjFb": 0,
+            "FronSeatBedStsFb": 0,
+            "DrvrSeatBedStsFb": 0,
+            "DrvrSeatBedModSts": 0,
+            "DrvrSeatMem1StsFb": 0,
+            "DrvrSeatMemStsAndMsg": 0,
+            "DrvrSeatMem3StsFb": 0,
+            "DrvrSeatMem2StsFb": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_FSH_0x50D": {
+          "initial": {
+            "DrvrSHSts": 0,
+            "PasSHSts": 0,
+            "PassAutoSHVSts": 0,
+            "DrvrSVSts": 0,
+            "PasSVSts": 0,
+            "DrvrAutoSHVSts": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_RSHV_0x4FD": {
+          "initial": {
+            "LeReSHSts": 0,
+            "RiReSHSts": 0,
+            "LeReAutoSHVSts": 0,
+            "RiReAutoSHVSts": 0,
+            "LeReSVSts": 0,
+            "RiReSVSts": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_AL_0x3E8": {
+          "initial": {
+            "ALcCrtAdj_Color1": 0,
+            "ALcCrtAdj_Color2": 0,
+            "ALBriLeSts": 8,
+            "ICC_ALZoneSetSts": 0,
+            "ICC_ALZoneClrSts": 0,
+            "ALIPZoneCol1": 0,
+            "ALIPZoneCol2": 0,
+            "ALWelModSts": 0,
+            "ALFrontZoneCol1": 0,
+            "ALFrontZoneCol2": 0,
+            "ALRearZoneCol1": 0,
+            "ALRearZoneCol2": 0,
+            "ALRoofZoneSts": 0,
+            "ALRearZoneSts": 0,
+            "ALFrontZoneSts": 0,
+            "ALSts": 1,
+            "ALBriAutoSts": 0,
+            "ALIPZoneSts": 0,
+            "ALClrCstmSts": 0,
+            "ALRecModSts": 0,
+            "ALClrModSts": 0,
+            "ALcolorMemorySts": 0,
+            "ALMonoColorMemorySts": 0,
+            "ALSyncSts": 0,
+            "ALWarningModSts": 0,
+            "ALSceneModSts": 0,
+            "ALSmtModSts": 0,
+            "ALMRhythmSubModSts": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_0x2D0": {
+          "initial": {
+            "BDCReRiWinErr": 0,
+            "BDCReLeWinErr": 0,
+            "BDCFrntRiWinErr": 0,
+            "BDCFrntLeWinErr": 0,
+            "BDCFrntLeWinPosn": 0,
+            "BDCFrntRiWinPosn": 0,
+            "BDCReLeWinPosn": 0,
+            "BDCReRiWinPosn": 0,
+            "FRWinCtrlSigFromDrvSwt": 0,
+            "FLWinCtrlSigFromDrvSwt": 0,
+            "BDCChildLockSwtSts": 0,
+            "WinMovmt": 0,
+            "VDC_CloseWinSts": 0,
+            "RRWinCtrlSigFromDrvSwt": 0,
+            "RLWinCtrlSigFromDrvSwt": 0,
+            "WinFrntLeCmd": 254,
+            "WinFrntRiCmd": 254,
+            "WinReLeCmd": 254,
+            "WinReRiCmd": 254,
+            "PassDrvrWinCtrlSigFromLocal": 0,
+            "ReLeWinCtrlSigFromLocal": 0,
+            "ReRiWinCtrlSigFromLocal": 0,
+            "ReRiWinSwtFltSts": 0,
+            "FrntRiWinSwtFltSts": 0,
+            "ReLeWinSwtFltSts": 0,
+            "FrntLeWinSwtFltSts": 0,
+            "ReLeWinRunngSts": 0,
+            "FrntLeWinRunngSts": 0,
+            "ReRiWinRunngSts": 0,
+            "FrntRiWinRunngSts": 0,
+            "ReRiAntipinchEna": 0,
+            "FrntRiAntipinchEna": 0,
+            "ReLeAntipinchEna": 0,
+            "FrntLeAntipinchEna": 0,
+            "ReRiAntipinchSts": 0,
+            "FrntRiAntipinchSts": 0,
+            "ReLeAntipinchSts": 0,
+            "FrntLeAntipinchSts": 0,
+            "ReRiFrqPrtWinSts": 0,
+            "FrntRiFrqPrtWinSts": 0,
+            "ReLeFrqPrtWinSts": 0,
+            "FrntLeFrqPrtWinSts": 0,
+            "RearRiAntiPlayEna": 0,
+            "FrntRiAntiPlayEna": 0,
+            "RearLeAntiPlayEna": 0,
+            "FrntLeAntiPlayEna": 0,
+            "ReLeWinMotFltSts": 0,
+            "FrntLeWinMotFltSts": 0,
+            "ReRiWinThermProtnSts": 0,
+            "FrntRiWinThermProtnSts": 0,
+            "ReLeWinThermProtnSts": 0,
+            "FrntLeWinThermProtnSts": 0,
+            "ReRiWinMotFltSts": 0,
+            "FrntRiWinMotFltSts": 0,
+            "VDC_WinSt": 0,
+            "VDC_RLSAutoModeActv": 1,
+            "RLS_WinClsReq": 0,
+            "WinLockStsIndcr": 0,
+            "SpeedWinClsSwt": 0,
+            "WinCmdReq": 0,
+            "WinMovmtEnable": 0,
+            "WashCarModClsSwt": 0,
+            "ReRiWinHallFltSts": 0,
+            "FrntRiWinHallFltSts": 0,
+            "ReLeWinHallFltSts": 0,
+            "FrntLeWinHallFltSts": 0,
+            "VDC_ReWinCtrFreSwt": 0,
+            "RSM_RearSsOpenPerc": 127,
+            "RSM_SsMotAntiPinchSts": 0,
+            "RSM_SsTeachRunSts": 0,
+            "RSM_SslMovStsFb": 0,
+            "VDC_RSMMotOperEna": 0,
+            "RptSunRPosn": 127,
+            "RptSunSPosn": 127,
+            "SunRRptUnderU": 0,
+            "SunRRptOverUFlt": 0,
+            "SunRteachRunSts": 1,
+            "SunRnormalize": 1,
+            "SunRRptOverT": 0,
+            "SunRRptHallSnsrFltSts": 0,
+            "SunRRptRlyFltSts": 0,
+            "ReInitialize_Status": 0,
+            "SRCurtAntipinch": 0,
+            "SunSteachRun": 1,
+            "SunSnormalize": 1,
+            "SunSRptUnderU": 0,
+            "SunSRptOverU": 0,
+            "SunSRptOverT": 0,
+            "SunSRptHallSnsrSts": 0,
+            "SunSRptRlySts": 0,
+            "SunSMovmt": 7,
+            "SunRMovmt": 7,
+            "MAS_ICC_FL_Mode_FB": 0,
+            "MAS_ICC_FL_Lvl_FB": 0,
+            "MAS_ICC_FR_Mode_FB": 0,
+            "MAS_ICC_FR_Lvl_FB": 0,
+            "MAS_ICC_RL_Mode_FB": 0,
+            "MAS_ICC_RL_Lvl_FB": 0,
+            "MAS_ICC_RR_Mode_FB": 0,
+            "MAS_ICC_RR_Lvl_FB": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_DSMC_0x3EA": {
+          "initial": {
+            "DrvrSeatHeiAdjPosn": 0,
+            "DrvrSeatLenAdjPosn": 0,
+            "DrvrSeatBRAdjPosn": 0,
+            "DrvrSeatCushAdjPosn": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_DSMC_0x3EB": {
+          "initial": {
+            "PassSeatLenAdjPosn": 0,
+            "PassSeatBRAdjPosn": 0,
+            "PassSeatHeiAdjPosn": 0,
+            "PassSeatLegLenAdjPosn": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VCU_0x347": {
+          "initial": {
+            "VCU_PetsModWarn": 0,
+            "VCU_PetsModReqFlg": 0,
+            "VCU_PetsModFobdReason": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        },
+        "VDC_DSMC_0x51C": {
+          "initial": {
+            "PassSeatBRAdjSwtSts": 0,
+            "PassSeatLenAdjSwtSts": 0,
+            "PassSeatPosnMemSwtSts": 0,
+            "PassSeatMem3memsts": 0,
+            "PassSeatMem2memsts": 0,
+            "PassSeatMem1memsts": 0,
+            "PassSeatLenAdjCmd": 0,
+            "PassSeatHeiAdjSwtSts": 0,
+            "PassSeatPosnMemSetSwtSts": 0,
+            "PassSeatLegLenAdjSwtSts": 0,
+            "PassSeatMemTip": 0,
+            "PassSeatLegLenAdjCmd": 0,
+            "PassSeatHeiAdjCmd": 0,
+            "PassSeatBRAdjCmd": 0,
+            "PassSeatLegLenAdjFb": 0,
+            "PassSeatBRAdjFb": 0,
+            "PassSeatLenAdjFb": 0,
+            "PassSeatHeiAdjFb": 0,
+            "PassSeatLearning_Sts": 0,
+            "PassSeatBedStsFb": 0,
+            "PassSeatBedModSts": 0,
+            "PassSeatMem1StsFb": 0,
+            "PassSeatMemStsAndMsg": 0,
+            "PassSeatBedPauseSts": 0,
+            "PassSeatMem3StsFb": 0,
+            "PassSeatMem2StsFb": 0
+          },
+          "period_ms": 100,
+          "brs": true
+        }
+      },
+      "rules": [
+        {
+          "id": "headlamp-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-4",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCExtrLampSwt": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCExtrLampSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.3 pp.85–87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 124, 619"
+            }
+          ]
+        },
+        {
+          "id": "mirror-fold-1",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrFadeReq": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "ElecReviewMirrFoldSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.2 pp.38–39"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 497, 587"
+            }
+          ]
+        },
+        {
+          "id": "mirror-fold-2",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrFadeReq": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "ElecReviewMirrFoldSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.2 pp.38–39"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 497, 587"
+            }
+          ]
+        },
+        {
+          "id": "mirror-auto-1",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrFadeSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrFadeSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.2 pp.38–39"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 113, 586"
+            }
+          ]
+        },
+        {
+          "id": "mirror-auto-2",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrFadeSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrFadeSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.2 pp.38–39"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 113, 586"
+            }
+          ]
+        },
+        {
+          "id": "steering-heat-1",
+          "message": "ICC_0x321",
+          "match": {
+            "SteWhlheatCmd": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SteerWhlHeatSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.2.1 pp.35–36"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 144, 637"
+            }
+          ]
+        },
+        {
+          "id": "steering-heat-2",
+          "message": "ICC_0x321",
+          "match": {
+            "SteWhlheatCmd": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SteerWhlHeatSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.2.1 pp.35–36"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 144, 637"
+            }
+          ]
+        },
+        {
+          "id": "steering-heat-3",
+          "message": "ICC_0x321",
+          "match": {
+            "SteWhlheatCmd": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SteerWhlHeatSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.2.1 pp.35–36"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 144, 637"
+            }
+          ]
+        },
+        {
+          "id": "steering-heat-4",
+          "message": "ICC_0x321",
+          "match": {
+            "SteWhlheatCmd": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SteerWhlHeatSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.2.1 pp.35–36"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 144, 637"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-bed-open",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatBedModSwt": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBedStsFb": 1,
+                "DrvrSeatBedModSts": 2
+              },
+              "delay_ms": 5000,
+              "count": 3,
+              "restore": {
+                "DrvrSeatBedStsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.17–21"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 613, 1483, 1487"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-bed-close",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatBedModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBedStsFb": 3,
+                "DrvrSeatBedModSts": 0
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatBedStsFb": 0
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Drvr-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6–3.1.7 pp.18–23"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 613, 1483, 1487"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-bed-pause",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatBedModSwt": 4
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBedPauseSts": 1
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Drvr-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.18–19"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 613, 1476, 1487"
+            }
+          ]
+        },
+        {
+          "id": "Fron-bed-open",
+          "message": "ICC_0x321",
+          "match": {
+            "FronSeatBedModSwt": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "FronSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "FronSeatBedStsFb": 1,
+                "FronSeatBedModSts": 2,
+                "DrvrSeatBedModSts": 2
+              },
+              "delay_ms": 5000,
+              "count": 3,
+              "restore": {
+                "FronSeatBedStsFb": 0
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBedModSts": 2
+              },
+              "delay_ms": 5000
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.17–21"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 598, 1477, 1484, 1487, 1513"
+            }
+          ]
+        },
+        {
+          "id": "Fron-bed-close",
+          "message": "ICC_0x321",
+          "match": {
+            "FronSeatBedModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "FronSeatBedStsFb": 3,
+                "FronSeatBedModSts": 0,
+                "DrvrSeatBedModSts": 0
+              },
+              "count": 3,
+              "restore": {
+                "FronSeatBedStsFb": 0
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBedModSts": 0
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Fron-bed-open",
+            "Drvr-bed-open",
+            "Pass-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6–3.1.7 pp.18–23"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 598, 1477, 1484, 1487, 1513"
+            }
+          ]
+        },
+        {
+          "id": "Fron-bed-pause",
+          "message": "ICC_0x321",
+          "match": {
+            "FronSeatBedModSwt": 4
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "FronSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "FronSeatBedPauseSts": 1
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Fron-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.18–19"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 598, 1477, 1478"
+            }
+          ]
+        },
+        {
+          "id": "Pass-bed-open",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatBedModSwt": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBedStsFb": 1,
+                "PassSeatBedModSts": 2
+              },
+              "delay_ms": 5000,
+              "count": 3,
+              "restore": {
+                "PassSeatBedStsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.17–21"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 614, 1509, 1513"
+            }
+          ]
+        },
+        {
+          "id": "Pass-bed-close",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatBedModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBedStsFb": 3,
+                "PassSeatBedModSts": 0
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatBedStsFb": 0
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Pass-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6–3.1.7 pp.18–23"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 614, 1509, 1513"
+            }
+          ]
+        },
+        {
+          "id": "Pass-bed-pause",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatBedModSwt": 4
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatBedModSts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBedPauseSts": 1
+              }
+            }
+          ],
+          "cancel_rules": [
+            "Pass-bed-open"
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.6 pp.18–19"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 614, 1513, 1516"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-save-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn1": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1memsts": 1,
+                "DrvrSeatMemStsAndMsg": 1,
+                "DrvrSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 599, 1466, 1485, 1486"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-1-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn1": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem1memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1memsts": 0,
+                "DrvrSeatMem1StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 599, 1466, 1486"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-1-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn1": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem1memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 599, 1466, 1486"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-1-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn1": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem1memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1memsts": 0,
+                "DrvrSeatMem1StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 599, 1466, 1486"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-1-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn1": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem1memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem1StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 599, 1466, 1486"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-save-2",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn2": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2memsts": 1,
+                "DrvrSeatMemStsAndMsg": 2,
+                "DrvrSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 600, 1467, 1485, 1488"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-2-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn2": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem2memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2memsts": 0,
+                "DrvrSeatMem2StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 600, 1467, 1488"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-2-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn2": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem2memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 600, 1467, 1488"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-2-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn2": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem2memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2memsts": 0,
+                "DrvrSeatMem2StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 600, 1467, 1488"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-2-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn2": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem2memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem2StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 600, 1467, 1488"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-save-3",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn3": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3memsts": 1,
+                "DrvrSeatMemStsAndMsg": 3,
+                "DrvrSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 601, 1468, 1485, 1489"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-3-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn3": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem3memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3memsts": 0,
+                "DrvrSeatMem3StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 601, 1468, 1489"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-3-0",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn3": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem3memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 601, 1468, 1489"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-clear-3-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn3": 3
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem3memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3memsts": 0,
+                "DrvrSeatMem3StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 601, 1468, 1489"
+            }
+          ]
+        },
+        {
+          "id": "Drvr-recall-3-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatMemBtn3": 1
+          },
+          "when": {
+            "VDC_DSMC_0x325": {
+              "DrvrSeatMem3memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatMem3StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "DrvrSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.3 pp.7–12"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 601, 1468, 1489"
+            }
+          ]
+        },
+        {
+          "id": "Pass-save-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn1": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1memsts": 1,
+                "PassSeatMemStsAndMsg": 1,
+                "PassSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 603, 1493, 1511, 1512"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-1-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn1": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem1memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1memsts": 0,
+                "PassSeatMem1StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 603, 1493, 1512"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-1-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn1": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem1memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 603, 1493, 1512"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-1-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn1": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem1memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1memsts": 0,
+                "PassSeatMem1StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 603, 1493, 1512"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-1-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn1": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem1memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem1StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "PassSeatMem1StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 603, 1493, 1512"
+            }
+          ]
+        },
+        {
+          "id": "Pass-save-2",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn2": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2memsts": 1,
+                "PassSeatMemStsAndMsg": 2,
+                "PassSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 605, 1494, 1511, 1514"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-2-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn2": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem2memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2memsts": 0,
+                "PassSeatMem2StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 605, 1494, 1514"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-2-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn2": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem2memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 605, 1494, 1514"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-2-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn2": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem2memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2memsts": 0,
+                "PassSeatMem2StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 605, 1494, 1514"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-2-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn2": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem2memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem2StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "PassSeatMem2StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 605, 1494, 1514"
+            }
+          ]
+        },
+        {
+          "id": "Pass-save-3",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn3": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3memsts": 1,
+                "PassSeatMemStsAndMsg": 3,
+                "PassSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 606, 1495, 1511, 1515"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-3-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn3": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem3memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3memsts": 0,
+                "PassSeatMem3StsFb": 5
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 606, 1495, 1515"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-3-0",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn3": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem3memsts": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3StsFb": 2
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 606, 1495, 1515"
+            }
+          ]
+        },
+        {
+          "id": "Pass-clear-3-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn3": 3
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem3memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3memsts": 0,
+                "PassSeatMem3StsFb": 4
+              },
+              "count": 3,
+              "restore": {
+                "PassSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 606, 1495, 1515"
+            }
+          ]
+        },
+        {
+          "id": "Pass-recall-3-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatMemBtn3": 1
+          },
+          "when": {
+            "VDC_DSMC_0x51C": {
+              "PassSeatMem3memsts": 1
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3StsFb": 3
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatMem3StsFb": 1
+              },
+              "delay_ms": 500,
+              "count": 3,
+              "restore": {
+                "PassSeatMem3StsFb": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.4 pp.12–16"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 606, 1495, 1515"
+            }
+          ]
+        },
+        {
+          "id": "seat-welcome-1",
+          "message": "ICC_0x321",
+          "match": {
+            "SeatWelSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SeatWelSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.5 pp.16–17"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 135, 618"
+            }
+          ]
+        },
+        {
+          "id": "seat-welcome-2",
+          "message": "ICC_0x321",
+          "match": {
+            "SeatWelSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SeatWelSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.5 pp.16–17"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 135, 618"
+            }
+          ]
+        },
+        {
+          "id": "mirror-select-1",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrSelectedSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrSelectedSwtFB": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.1 pp.36–38"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 126, 585"
+            }
+          ]
+        },
+        {
+          "id": "mirror-select-2",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrSelectedSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrSelectedSwtFB": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.1 pp.36–38"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 126, 585"
+            }
+          ]
+        },
+        {
+          "id": "mirror-select-3",
+          "message": "ICC_0x321",
+          "match": {
+            "MirrSelectedSwt": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrSelectedSwtFB": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.1 pp.36–38"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 126, 585"
+            }
+          ]
+        },
+        {
+          "id": "mirror-reverse-setting-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCMirrRevDownSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrRevDownSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.3 pp.39–41"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 128, 588"
+            }
+          ]
+        },
+        {
+          "id": "mirror-reverse-setting-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCMirrRevDownSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "MirrRevDownSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.3 pp.39–41"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 128, 588"
+            }
+          ]
+        },
+        {
+          "id": "rear-defrost-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ReDefrstSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WinDefrstCmd": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.5 p.42"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 494, 655"
+            }
+          ]
+        },
+        {
+          "id": "rear-defrost-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ReDefrstSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WinDefrstCmd": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.3.5 p.42"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 494, 655"
+            }
+          ]
+        },
+        {
+          "id": "top-light-1",
+          "message": "ICC_0x321",
+          "match": {
+            "TopLiDelayOFFSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "TopLiDelayOFFSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.1 pp.42–43"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 448, 622"
+            }
+          ]
+        },
+        {
+          "id": "top-light-2",
+          "message": "ICC_0x321",
+          "match": {
+            "TopLiDelayOFFSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "TopLiDelayOFFSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.1 pp.42–43"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 448, 622"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-1",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-2",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-3",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-4",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-5",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 5
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 5
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-6",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 6
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 6
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-7",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 7
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-8",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 8
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 8
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-9",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 9
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 9
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "switch-backlight-10",
+          "message": "ICC_0x321",
+          "match": {
+            "SwtBackBriLeSet": 10
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "SwtBacklightLedCmd": 10
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.4.2 pp.43–45"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 485, 624"
+            }
+          ]
+        },
+        {
+          "id": "rain-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "RainWinClsSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "RainWinClsSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.2 pp.67–68"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 114, 571"
+            }
+          ]
+        },
+        {
+          "id": "rain-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "RainWinClsSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "RainWinClsSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.2 pp.67–68"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 114, 571"
+            }
+          ]
+        },
+        {
+          "id": "lock-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LockWinClsSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LockWinClsSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.3 pp.68–69"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 115, 572"
+            }
+          ]
+        },
+        {
+          "id": "lock-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LockWinClsSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LockWinClsSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.3 pp.68–69"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 115, 572"
+            }
+          ]
+        },
+        {
+          "id": "lock-left-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReLeLockWinSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReLeLockWinSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.4 pp.69–70"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 117, 559"
+            }
+          ]
+        },
+        {
+          "id": "lock-left-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReLeLockWinSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReLeLockWinSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.4 pp.69–70"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 117, 559"
+            }
+          ]
+        },
+        {
+          "id": "lock-right-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReRiLockWinSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReRiLockWinSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.4 pp.69–70"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 116, 560"
+            }
+          ]
+        },
+        {
+          "id": "lock-right-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReRiLockWinSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReRiLockWinSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.4 pp.69–70"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 116, 560"
+            }
+          ]
+        },
+        {
+          "id": "speed-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReWinCtrFreSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReWinCtrFreSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 pp.70–71"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 121, 561"
+            }
+          ]
+        },
+        {
+          "id": "speed-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_ReWinCtrFreSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReWinCtrFreSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 pp.70–71"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 121, 561"
+            }
+          ]
+        },
+        {
+          "id": "remote-window-1",
+          "message": "ICC_0x321",
+          "match": {
+            "RemWinRiseSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "RemWinRiseSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.6 pp.71–72"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 118, 573"
+            }
+          ]
+        },
+        {
+          "id": "remote-window-2",
+          "message": "ICC_0x321",
+          "match": {
+            "RemWinRiseSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "RemWinRiseSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.6 pp.71–72"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 118, 573"
+            }
+          ]
+        },
+        {
+          "id": "wiper-level-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_BCM_WipeLevel": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WipeLevelFB": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.2 pp.74–75"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 421, 652"
+            }
+          ]
+        },
+        {
+          "id": "wiper-level-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_BCM_WipeLevel": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WipeLevelFB": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.2 pp.74–75"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 421, 652"
+            }
+          ]
+        },
+        {
+          "id": "wiper-level-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_BCM_WipeLevel": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WipeLevelFB": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.2 pp.74–75"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 421, 652"
+            }
+          ]
+        },
+        {
+          "id": "wiper-level-4",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_BCM_WipeLevel": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WipeLevelFB": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.2 pp.74–75"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 421, 652"
+            }
+          ]
+        },
+        {
+          "id": "auto-nozzle-heat-1",
+          "message": "ICC_0x321",
+          "match": {
+            "FrNozzleAutoHeat": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrNozzleAutoHeatFB": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.3 pp.75–76"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 111, 632"
+            }
+          ]
+        },
+        {
+          "id": "auto-nozzle-heat-2",
+          "message": "ICC_0x321",
+          "match": {
+            "FrNozzleAutoHeat": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrNozzleAutoHeatFB": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.3 pp.75–76"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 111, 632"
+            }
+          ]
+        },
+        {
+          "id": "auto-windscreen-heat-1",
+          "message": "ICC_0x321",
+          "match": {
+            "FrWinAutoHeat": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrWinAutoHeatFB": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.4 pp.76–77"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 112, 633"
+            }
+          ]
+        },
+        {
+          "id": "auto-windscreen-heat-2",
+          "message": "ICC_0x321",
+          "match": {
+            "FrWinAutoHeat": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrWinAutoHeatFB": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.4 pp.76–77"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 112, 633"
+            }
+          ]
+        },
+        {
+          "id": "lock-sound-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LockSoundSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LockSoundSwtFb": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.8.1 p.77"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 123, 546"
+            }
+          ]
+        },
+        {
+          "id": "lock-sound-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LockSoundSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LockSoundSwtFb": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.8.1 p.77"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 123, 546"
+            }
+          ]
+        },
+        {
+          "id": "park-unlock-on-2",
+          "message": "ICC_0x321",
+          "match": {
+            "CutOffUnlckDoorSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "CutOffUnlckDoorSetFb": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.8.3 pp.78–79"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 107, 548"
+            }
+          ]
+        },
+        {
+          "id": "follow-me-home-1",
+          "message": "ICC_0x321",
+          "match": {
+            "FolwMeHomeSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FolwMeHomeSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.1 pp.83–85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 105, 650"
+            }
+          ]
+        },
+        {
+          "id": "follow-me-home-3",
+          "message": "ICC_0x321",
+          "match": {
+            "FolwMeHomeSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FolwMeHomeSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.1 pp.83–85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 105, 650"
+            }
+          ]
+        },
+        {
+          "id": "follow-me-home-5",
+          "message": "ICC_0x321",
+          "match": {
+            "FolwMeHomeSet": 5
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FolwMeHomeSts": 5
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.1 pp.83–85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 105, 650"
+            }
+          ]
+        },
+        {
+          "id": "position-light-save-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LampEnergySaveSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LampEnergySaveSwtEna": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.5 pp.87–88"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 125, 627"
+            }
+          ]
+        },
+        {
+          "id": "position-light-save-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LampEnergySaveSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "LampEnergySaveSwtEna": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.5 pp.87–88"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 125, 627"
+            }
+          ]
+        },
+        {
+          "id": "beam-save-1",
+          "message": "ICC_0x321",
+          "match": {
+            "HiLoBeamBriAdstSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "HiLoBeamBriAdstEna": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.6 pp.88–89"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 151, 629"
+            }
+          ]
+        },
+        {
+          "id": "beam-save-2",
+          "message": "ICC_0x321",
+          "match": {
+            "HiLoBeamBriAdstSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "HiLoBeamBriAdstEna": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.6 pp.88–89"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 151, 629"
+            }
+          ]
+        },
+        {
+          "id": "door-light-pattern-1",
+          "message": "ICC_0x321",
+          "match": {
+            "OpenDoorLiLanguageSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "OpenDoorLiLanguageEnaSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.7 p.89"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 152, 628"
+            }
+          ]
+        },
+        {
+          "id": "door-light-pattern-2",
+          "message": "ICC_0x321",
+          "match": {
+            "OpenDoorLiLanguageSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "OpenDoorLiLanguageEnaSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.7 p.89"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 152, 628"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatVentnSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatVentnSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 610, 1459"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatVentnSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatVentnSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSVSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 610, 1459"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatVentnSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatVentnSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSVSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 610, 1459"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatVentnSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatVentnSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 610, 1459"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatVentnSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatVentnSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 611, 1458"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatVentnSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatVentnSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSVSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 611, 1458"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatVentnSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatVentnSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSVSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 611, 1458"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatVentnSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatVentnSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.8 pp.23–26"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 611, 1458"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeatSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatHeatSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSHSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 607, 1456"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeatSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatHeatSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSHSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 607, 1456"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeatSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatHeatSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSHSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 607, 1456"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeatSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrSeatHeatSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrSHSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 607, 1456"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeatSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatHeatSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSHSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 608, 1455"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeatSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatHeatSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSHSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 608, 1455"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeatSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatHeatSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSHSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 608, 1455"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeatSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "PassSeatHeatSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PasSHSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 608, 1455"
+            }
+          ]
+        },
+        {
+          "id": "DrvrAutoSHVSwt-1",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrAutoSHVSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrAutoSHVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 604, 1457"
+            }
+          ]
+        },
+        {
+          "id": "DrvrAutoSHVSwt-2",
+          "message": "ICC_0x321",
+          "match": {
+            "DrvrAutoSHVSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "DrvrAutoSHVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 604, 1457"
+            }
+          ]
+        },
+        {
+          "id": "PassAutoSHVSwt-1",
+          "message": "ICC_0x321",
+          "match": {
+            "PassAutoSHVSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PassAutoSHVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 609, 1460"
+            }
+          ]
+        },
+        {
+          "id": "PassAutoSHVSwt-2",
+          "message": "ICC_0x321",
+          "match": {
+            "PassAutoSHVSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_FSH_0x50D",
+              "values": {
+                "PassAutoSHVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.9 pp.26–28"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 609, 1460"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatVentnSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatVentnSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 595, 1533"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatVentnSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatVentnSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSVSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 595, 1533"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatVentnSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatVentnSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSVSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 595, 1533"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatVentnSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatVentnSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 595, 1533"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatVentnSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatVentnSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 592, 1532"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatVentnSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatVentnSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSVSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 592, 1532"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatVentnSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatVentnSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSVSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 592, 1532"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatVentnSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatVentnSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.10 pp.28–30"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 592, 1532"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatHeatSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatHeatSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSHSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 594, 1531"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatHeatSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatHeatSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSHSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 594, 1531"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatHeatSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatHeatSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSHSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 594, 1531"
+            }
+          ]
+        },
+        {
+          "id": "LeReSeatHeatSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReSeatHeatSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReSHSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 594, 1531"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatHeatSet-1",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatHeatSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSHSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 590, 1530"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatHeatSet-2",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatHeatSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSHSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 590, 1530"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatHeatSet-3",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatHeatSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSHSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 590, 1530"
+            }
+          ]
+        },
+        {
+          "id": "RiReSeatHeatSet-4",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReSeatHeatSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReSHSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 590, 1530"
+            }
+          ]
+        },
+        {
+          "id": "LeReAutoSHVSwt-1",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReAutoSHVSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReAutoSHVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 593, 1529"
+            }
+          ]
+        },
+        {
+          "id": "LeReAutoSHVSwt-2",
+          "message": "ICC_0x321",
+          "match": {
+            "LeReAutoSHVSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "LeReAutoSHVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 593, 1529"
+            }
+          ]
+        },
+        {
+          "id": "RiReAutoSHVSwt-1",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReAutoSHVSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReAutoSHVSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 591, 1528"
+            }
+          ]
+        },
+        {
+          "id": "RiReAutoSHVSwt-2",
+          "message": "ICC_0x321",
+          "match": {
+            "RiReAutoSHVSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_RSHV_0x4FD",
+              "values": {
+                "RiReAutoSHVSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.11 pp.30–33"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 591, 1528"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALSwt-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 849, 871"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALSwt-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 849, 871"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-3",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-4",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-5",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 5
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 5
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-6",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 6
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 6
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-7",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 7
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-8",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 8
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 8
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-9",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 9
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 9
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriLeSet-10",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriLeSet": 10
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriLeSts": 10
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 850, 861"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriAutoSet-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriAutoSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriAutoSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 846, 876"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALBriAutoSet-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALBriAutoSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALBriAutoSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.2 pp.49–51"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 846, 876"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALClrModSwt-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALClrModSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALClrModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 857, 879"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALClrModSwt-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALClrModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALClrModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 857, 879"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-3",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-4",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-5",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 5
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 5
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-6",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 6
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 6
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-7",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 7
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALRecModSet-8",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALRecModSet": 8
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRecModSts": 8
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 848, 878"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALMRhythmSubModSel-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALMRhythmSubModSel": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALMRhythmSubModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.7 pp.60–61"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 856, 886"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALMRhythmSubModSel-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALMRhythmSubModSel": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALMRhythmSubModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.7 pp.60–61"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 856, 886"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALWelModSwt-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALWelModSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALWelModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.9 p.63"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 854, 866"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALWelModSwt-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALWelModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALWelModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.9 p.63"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 854, 866"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALSceneModSwt-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSceneModSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSceneModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.10 pp.63–64"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 823, 884"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALSceneModSwt-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSceneModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSceneModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.10 pp.63–64"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 823, 884"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALWarningModSwt-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALWarningModSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALWarningModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.11 pp.64–65"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 824, 885"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALWarningModSwt-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALWarningModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALWarningModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.11 pp.64–65"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 824, 885"
+            }
+          ]
+        },
+        {
+          "id": "ALFrontZoneSts-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALFrontZoneSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 872"
+            }
+          ]
+        },
+        {
+          "id": "ALFrontZoneSts-2",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALFrontZoneSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 872"
+            }
+          ]
+        },
+        {
+          "id": "ALRearZoneSts-3",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRearZoneSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 873"
+            }
+          ]
+        },
+        {
+          "id": "ALRearZoneSts-4",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALRearZoneSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 873"
+            }
+          ]
+        },
+        {
+          "id": "ALIPZoneSts-7",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALIPZoneSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 875"
+            }
+          ]
+        },
+        {
+          "id": "ALIPZoneSts-8",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALZoneSwt": 8
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALIPZoneSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.1 pp.45–49"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 847, 875"
+            }
+          ]
+        },
+        {
+          "id": "ambient-mode-1",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSmtModSel": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSmtModSts": 1,
+                "ALClrModSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3 pp.51–53"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 822, 879, 883"
+            }
+          ]
+        },
+        {
+          "id": "ambient-mode-3",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSmtModSel": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSmtModSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.5 pp.57–58"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 822, 883"
+            }
+          ]
+        },
+        {
+          "id": "ambient-mode-4",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSmtModSel": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSmtModSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.6 pp.58–60"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 822, 883"
+            }
+          ]
+        },
+        {
+          "id": "ambient-mode-5",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSmtModSel": 5
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSmtModSts": 5
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.8 pp.61–63"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 822, 883"
+            }
+          ]
+        },
+        {
+          "id": "ambient-mode-6",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALSmtModSel": 6
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "values": {
+                "ALSmtModSts": 6
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.7 pp.60–61"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 822, 883"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeiAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatHeiAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatHeiAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 575, 1462"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeiAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatHeiAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatHeiAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatHeiAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 575, 1462, 1518"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatHeiAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatHeiAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatHeiAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatHeiAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 575, 1462, 1518"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatLenAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatLenAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatLenAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 576, 1463"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatLenAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatLenAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatLenAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatLenAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 576, 1463, 1519"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatLenAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatLenAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatLenAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatLenAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 576, 1463, 1519"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatBRAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatBRAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBRAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 577, 1464"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatBRAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatBRAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBRAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatBRAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 577, 1464, 1520"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatBRAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatBRAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatBRAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatBRAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 577, 1464, 1520"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatCushAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatCushAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatCushAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 578, 1469"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatCushAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatCushAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatCushAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatCushAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 578, 1469, 1521"
+            }
+          ]
+        },
+        {
+          "id": "DrvrSeatCushAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_DrvrSeatCushAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x325",
+              "values": {
+                "DrvrSeatCushAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EA",
+              "adjust": {
+                "DrvrSeatCushAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.1 pp.2–5"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 578, 1469, 1521"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeiAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatHeiAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatHeiAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 579, 1499"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeiAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatHeiAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatHeiAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatHeiAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 579, 1499, 1525"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatHeiAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatHeiAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatHeiAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatHeiAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 579, 1499, 1525"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLenAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLenAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLenAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 580, 1491"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLenAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLenAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLenAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatLenAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 580, 1491, 1523"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLenAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLenAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLenAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatLenAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 580, 1491, 1523"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatBRAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatBRAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBRAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 581, 1492"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatBRAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatBRAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBRAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatBRAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 581, 1492, 1524"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatBRAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatBRAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatBRAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatBRAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 581, 1492, 1524"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLegLenAdj-0",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLegLenAdjReq": 0
+          },
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLegLenAdjSwtSts": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 582, 1497"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLegLenAdj-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLegLenAdjReq": 1
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLegLenAdjSwtSts": 1
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatLegLenAdjPosn": {
+                  "delta": 10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 582, 1497, 1526"
+            }
+          ]
+        },
+        {
+          "id": "PassSeatLegLenAdj-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_PassSeatLegLenAdjReq": 2
+          },
+          "trigger": "every",
+          "actions": [
+            {
+              "message": "VDC_DSMC_0x51C",
+              "values": {
+                "PassSeatLegLenAdjSwtSts": 2
+              }
+            },
+            {
+              "message": "VDC_DSMC_0x3EB",
+              "adjust": {
+                "PassSeatLegLenAdjPosn": {
+                  "delta": -10,
+                  "minimum": 0,
+                  "maximum": 2000
+                }
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.1.2 pp.5–7"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 582, 1497, 1526"
+            }
+          ]
+        },
+        {
+          "id": "window-FrntLe",
+          "message": "ICC_0x321",
+          "match": {
+            "FrntLeWinPosnSet": {
+              "minimum": 0,
+              "maximum": 200
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D0",
+              "copy_from": {
+                "BDCFrntLeWinPosn": "FrntLeWinPosnSet"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.1 pp.66–67"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 567, 922"
+            }
+          ]
+        },
+        {
+          "id": "window-FrntRi",
+          "message": "ICC_0x321",
+          "match": {
+            "FrntRiWinPosnSet": {
+              "minimum": 0,
+              "maximum": 200
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D0",
+              "copy_from": {
+                "BDCFrntRiWinPosn": "FrntRiWinPosnSet"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.1 pp.66–67"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 568, 923"
+            }
+          ]
+        },
+        {
+          "id": "window-ReLe",
+          "message": "ICC_0x321",
+          "match": {
+            "ReLeWinPosnSet": {
+              "minimum": 0,
+              "maximum": 200
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D0",
+              "copy_from": {
+                "BDCReLeWinPosn": "ReLeWinPosnSet"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.1 pp.66–67"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 569, 924"
+            }
+          ]
+        },
+        {
+          "id": "window-ReRi",
+          "message": "ICC_0x321",
+          "match": {
+            "ReRiWinPosnSet": {
+              "minimum": 0,
+              "maximum": 200
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D0",
+              "copy_from": {
+                "BDCReRiWinPosn": "ReRiWinPosnSet"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.1 pp.66–67"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 570, 925"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALClrCstmSet",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALClrCstmSet": {
+              "minimum": 1,
+              "maximum": 256
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "copy_from": {
+                "ALClrCstmSts": "ICC_ALClrCstmSet"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.3/3.5.5/3.5.7 pp.51–61"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 851, 877"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALcAdj_Color1Set",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALcAdj_Color1Set": {
+              "minimum": 1,
+              "maximum": 256
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "copy_from": {
+                "ALcCrtAdj_Color1": "ICC_ALcAdj_Color1Set"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.6 pp.58–60"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 852, 859"
+            }
+          ]
+        },
+        {
+          "id": "ICC_ALcAdj_Color2Set",
+          "message": "ICC_0x3FE",
+          "match": {
+            "ICC_ALcAdj_Color2Set": {
+              "minimum": 1,
+              "maximum": 256
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_AL_0x3E8",
+              "copy_from": {
+                "ALcCrtAdj_Color2": "ICC_ALcAdj_Color2Set"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.5.6 pp.58–60"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 853, 860"
+            }
+          ]
+        },
+        {
+          "id": "park-unlock-off-3",
+          "message": "ICC_0x321",
+          "match": {
+            "CutOffUnlckDoorSet": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "CutOffUnlckDoorSetFb": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.8.3 pp.78–79"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 107, 548"
+            }
+          ]
+        },
+        {
+          "id": "rear-fog-off-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ReFogLiReq": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "RearFogSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.4 p.87"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 437, 623"
+            }
+          ]
+        },
+        {
+          "id": "front-wiper-maint-off-2",
+          "message": "ICC_0x321",
+          "match": {
+            "WiprMntnModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "WiprMntnModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.1 pp.72–74"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 422, 653"
+            }
+          ]
+        },
+        {
+          "id": "rear-wiper-maint-off-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ReWiprMntnModSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "ReWiprMntnModSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.1 pp.72–74"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 143, 657"
+            }
+          ]
+        },
+        {
+          "id": "manual-nozzle-off-2",
+          "message": "ICC_0x321",
+          "match": {
+            "FrNozzleHeatCmd": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrNozzleHeatSt": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.3 pp.75–76"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 109, 630"
+            }
+          ]
+        },
+        {
+          "id": "manual-windscreen-off-2",
+          "message": "ICC_0x321",
+          "match": {
+            "FrWinHeatCmd": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FrWinHeatSt": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.7.4 pp.76–77"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 110, 631"
+            }
+          ]
+        },
+        {
+          "id": "front-hood-unlock",
+          "message": "ICC_0x321",
+          "match": {
+            "ICC_FHL_LtchCmd": 4
+          },
+          "when": {
+            "VDC_0x2F1": {
+              "FHL_TrSwtStsIndcn": 1,
+              "FHL_SysFltIndcn": 0
+            }
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2F1",
+              "values": {
+                "FHL_TrSwtStsIndcn": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.8.4 pp.79–80"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 520, 524, 553"
+            }
+          ]
+        },
+        {
+          "id": "pet-mode-stop",
+          "message": "ICC_0x377",
+          "match": {
+            "ICC_PetsModBtn": 2
+          },
+          "actions": [
+            {
+              "message": "VCU_0x347",
+              "values": {
+                "VCU_PetsModReqFlg": 0
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.10.3 pp.94–95"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 348, 1677"
+            }
+          ]
+        },
+        {
+          "id": "speed-roof-close-1",
+          "message": "ICC_0x321",
+          "match": {
+            "SpeedRcmClsSwt": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SpeedRcmClsSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 台架补充"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 120, 562"
+            }
+          ]
+        },
+        {
+          "id": "speed-roof-close-2",
+          "message": "ICC_0x321",
+          "match": {
+            "SpeedRcmClsSwt": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "SpeedRcmClsSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.6.5 台架补充"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 120, 562"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-1",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 1
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 1
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-2",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 2
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 2
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-3",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 3
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 3
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "headlamp-height-4",
+          "message": "ICC_0x321",
+          "match": {
+            "ICCHeadlightHeighAdst": 4
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "BDCHeadlightHeighAdstSts": 4
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.2 p.85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 150, 625"
+            }
+          ]
+        },
+        {
+          "id": "follow-me-home-7",
+          "message": "ICC_0x321",
+          "match": {
+            "FolwMeHomeSet": 7
+          },
+          "actions": [
+            {
+              "message": "VDC_0x2D2",
+              "values": {
+                "FolwMeHomeSts": 7
+              }
+            }
+          ],
+          "sources": [
+            {
+              "document": "中控车辆设置功能定义V2.2.1.pdf",
+              "location": "§3.9.1 pp.83–85"
+            },
+            {
+              "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+              "location": "Matrix 105, 650"
+            },
+            {
+              "document": "vdc-rebound-icc-requests.json",
+              "location": "CAN0 ICC_0x321 FolwMeHomeSet=0x7"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "document": "中控车辆设置功能定义V2.2.1.pdf",
+          "location": "§3.9.3 pp.85–87"
+        },
+        {
+          "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+          "location": "Matrix 124, 619"
+        },
+        {
+          "document": "中控车辆设置功能定义V2.2.1.pdf",
+          "location": "第 3 章，详见覆盖核对记录"
+        },
+        {
+          "document": "BAIC_BE14平台_IBUS_VPC_CANFD_V3.6_20261031.xlsx",
+          "location": "Matrix 与 Msg List"
+        }
+      ]
+    }
+  ]
+}
