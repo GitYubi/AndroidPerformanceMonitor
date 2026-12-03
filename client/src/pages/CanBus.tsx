@@ -36,6 +36,7 @@ type Status = {
   channels?: number[];
   recording?: boolean;
   hardware_periodic?: boolean;
+  node_brs_override?: boolean;
   wake_active?: boolean;
   tasks: Task[];
   error?: string;
@@ -47,6 +48,7 @@ type Frame = {
   arbitration_id: number;
   data: number[];
   is_rx: boolean;
+  is_error_frame: boolean;
 };
 type CanDevice = { vendor: string; model: string | null; device_id: string; channels: { number: number }[] };
 type Discovery = { devices: CanDevice[]; errors: Record<string, string> };
@@ -621,7 +623,12 @@ export default function CanBus() {
           </p>
         )}
         {section === "nodes" && (
-          <CanNodeSimulation request={request} channels={status.channels || []} dbcKey={catalog?.key} />
+          <CanNodeSimulation
+            request={request}
+            channels={status.channels || []}
+            dbcKey={catalog?.key}
+            canDisableBrs={status.node_brs_override ?? (status.backend === "hirain" && status.hardware_periodic === true)}
+          />
         )}
         {(section === "send" || section === "wake") && (
           <div className="grid h-[650px] min-h-0 grid-cols-1 grid-rows-[150px_minmax(0,1fr)] gap-3 md:h-[clamp(390px,calc(100dvh-155px),640px)] md:grid-cols-[clamp(180px,24%,260px)_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
@@ -1020,8 +1027,8 @@ export default function CanBus() {
                     <td className="p-2">{f.sequence}</td>
                     <td>{new Date(f.timestamp * 1000).toLocaleTimeString()}</td>
                     <td>{f.channel}</td>
-                    <td>{f.is_rx ? "RX" : "TX"}</td>
-                    <td>{f.arbitration_id.toString(16).toUpperCase()}</td>
+                    <td>{f.is_error_frame ? "总线错误" : f.is_rx ? "RX" : "TX"}</td>
+                    <td>{f.is_error_frame ? "—" : f.arbitration_id.toString(16).toUpperCase()}</td>
                     <td>
                       {f.data
                         .map(v => v.toString(16).padStart(2, "0"))

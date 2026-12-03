@@ -275,12 +275,14 @@ class CanService:
             with DBC(str(self.dbc_path)) as dbc:
                 return self.nodes.update_initial_values(node_id, self.dbc_key, dbc, revision, changes)
 
-    def start_node(self, node_id, channel):
+    def start_node(self, node_id, channel, *, disable_brs=False):
         with self.lock:
             device = self.require()
             self.verify_node_dbc()
+            if disable_brs and self.backend != "hirain":
+                raise ValueError("关闭节点 BRS 仅适用于恒润设备。")
             self.nodes.start(node_id, channel, device, self.dbc_key,
-                             self._manual_inflight, self._ui_owners, self._recent_rx)
+                             self._manual_inflight, self._ui_owners, self._recent_rx, disable_brs=disable_brs)
             return self.nodes.snapshot()
 
     def stop_node(self, node_id):
@@ -330,7 +332,7 @@ class CanService:
         with d._state_lock:
             tasks = [{'channel': ch, 'name': name, 'signals': task['data'], 'active': task['func'].is_alive(), 'wake': bool(task.get('wake')), 'error': getattr(task['func'], 'error', None)} for (ch, name), task in d.thread_messages.items()]
             wake_active = any(task['wake'] and task['active'] for task in tasks)
-        return {'open': True, 'backend': self.backend, 'channels': list(d.channels), 'recording': d.custom_log is not None, 'tasks': tasks, 'error': self.error or d.receive_error, 'hardware_periodic': d.hardware_periodic, 'wake_active': wake_active, 'dbc_path': str(self.dbc_path or '')}
+        return {'open': True, 'backend': self.backend, 'channels': list(d.channels), 'recording': d.custom_log is not None, 'tasks': tasks, 'error': self.error or d.receive_error, 'hardware_periodic': d.hardware_periodic, 'node_brs_override': self.backend == 'hirain', 'wake_active': wake_active, 'dbc_path': str(self.dbc_path or '')}
 
     def _ui_message(self, device, options):
         if options['dbcKey'] != self.dbc_key:
@@ -632,6 +634,7 @@ class NodeExport(BaseModel):
 class NodeStart(BaseModel):
     id: str
     channel: int = Field(strict=True, ge=0)
+    disable_brs: bool = Field(default=False, strict=True)
 
 
 class NodeStop(BaseModel):
@@ -660,7 +663,7 @@ def export_nodes(p: NodeExport, request: Request):
 
 @router.post('/nodes/start')
 def start_node(p: NodeStart, request: Request):
-    return call(service(request).start_node, p.id, p.channel)
+    return call(service(request).start_node, p.id, p.channel, disable_brs=p.disable_brs)
 
 
 @router.post('/nodes/stop')

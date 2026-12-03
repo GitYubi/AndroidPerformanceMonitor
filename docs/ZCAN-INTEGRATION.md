@@ -13,10 +13,10 @@
 - 软件环境：macOS ARM64，Python 3.12.0；示例 DBC。模拟测试、USB 协议替身及 BLF 读取的结果以执行时测试输出为准。
 - USB 替身不代表实物。尚未验证终端电阻、独立接收节点、真实周期、回显或 BLF 绝对时间；Windows SDK 和设备也未验证。部署 Windows SDK/libusb 时需另行处理供应商文件及许可证。
 
-Windows 便携包通过 `backend/zlgcan_x64/zlgcan.dll` 加载本机 SDK，并在同目录和 `kerneldlls` 查找 SDK 依赖。SDK 文件由使用方按供应商许可取得。通用启动正常完成时，自检中的可选 SDK 提示只反映文件存在情况。
+Windows 便携包通过 `backend/zlgcan_x64/zlgcan.dll` 加载本机 SDK，并在同目录和 `kerneldlls` 查找 SDK 依赖。SDK 文件由使用方按供应商许可取得。普通启动检查主 DLL 架构，`Start.cmd --check` 进一步测试 SDK 是否可以加载。可选 SDK 异常记为警告，其他功能仍可使用。
 
 UI 任务按通道和报文名持有循环任务。已有手动循环、脉冲、触发或另一 UI 任务占用同一项时，用例拒绝接管；结束时只停止本次运行仍持有的循环。关闭设备后若释放未确认，状态报告错误并保留关闭重试入口。
-- 源项目测试中直接依赖 Qt 和旧 TCP 的部分未作为后端测试引入；核心协议替身测试单独保留。Windows 硬件周期发送尚未实现。
+- 源项目测试中直接依赖 Qt 和旧 TCP 的部分未作为后端测试引入。核心协议替身测试单独保留。周立功的 Windows 路径仍使用软件定时。
 
 ## 2026-11-11 实机检查
 
@@ -29,6 +29,20 @@ UI 任务按通道和报文名持有循环任务。已有手动循环、脉冲�
 Windows 使用 ZCAN SDK 依次尝试 USB CAN FD 型号。100U 使用通道 0，200U 提供通道 0 和 1，其他型号按对应通道数量限制。不同 USB 协议、以太网或 PCIe 系列依赖各自的驱动或连接参数。
 
 当前 200U（USB 协议 `0x0113`、硬件 `0x0300`、固件 `0x0209`）已在 Mac 经正式接口打开并关闭两个通道。100U 单通道和 Windows 型号选择已通过模拟验证。实物验证范围见 [周立功 USB CAN FD 设备兼容](../tasks/ZLG-USB-COMPAT-001.md)。
+
+## 经纬恒润 TestBase VCI V0420
+
+在 macOS 安装与本机架构匹配的 libusb，例如 `brew install libusb`，再用 `./run-local.sh` 启动项目。进入「总线控制」，选择「经纬恒润」，刷新设备并选择 V0420。设备接口直接使用 macOS USB，页面的通道 `0` 至 `3` 对应设备上的 `CH1` 至 `CH4`。通道配置为 CAN FD 500 kbit/s / 2 Mbit/s，采样点 80% / 80%，沿用台架的外部终端电阻配置。
+
+V0420 的 `CH1/3-CANFD` DB9 同时引出两条通道。接原厂一转二线束后，`CHA` 对应 CH1，`CHB` 对应 CH3。分线后的 DB9 上，7 脚为 CAN-H，2 脚为 CAN-L，3 脚为 CAN-GND，与周立功 USBCANFD-200U 的单通道 DB9 对应。使用合并端口时请按厂商图 6 区分两条通道。[恒润 V0420 手册图 6–7](https://resource.helplook.net/docker_production/m25v7h/article/AC6klxli/attachments/TestBase_V0420_%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C_V1.0.1.pdf#page=13) · [周立功手册表 2.2](https://www.zlg.cn/data/upload/software/Can/USBCANFD-100U_200U_um_V.pdf#page=8)
+
+macOS ARM64 已通过项目 API 枚举固件 3.1.4 的 V0420，打开 CH1/CH3，并验证正常关闭、拔线自动释放和回插重连。V0420 CH1 与周立功 CAN0 直连时，两端临时启用各自的 120 Ω，实机双向收发 64 字节的 `ECC_0x271` CAN FD BRS。周立功独立验证 V0420 的硬件周期从 100 ms 更新为 150 ms，停发后没有新帧。两端测试结束后恢复外部终端配置。Windows 使用厂商驱动及 `python-can-hirain`。验证记录见 [V0420 macOS 原生适配](../tasks/CAN-TESTBASE-V0420-MAC-001.md)。
+
+连接 V0420 后可在「节点仿真」选择已打开的通道并启动现有节点。macOS 原生后端和 Windows 厂商 SDK 的硬件定时路径都会在启动前检查周期和可用槽位。收到该通道的请求后，仅在报文内容或周期变化时更新设备配置。有限次数的响应由主机逐帧提交，完成后按节点配置恢复持续发送。关闭节点释放该节点的任务。Windows SDK 缺少周期接口时，项目使用主机软件定时。
+
+如果台架在 V0420 开启 BRS 时出现总线错误，可在节点开启前选择「关闭 BRS」。该选项仅对这次节点运行生效，保留 CAN FD 格式、信号值和周期，并应用于该节点的初始发送和规则反馈。导入和导出的节点配置保留原 BRS 设置。
+
+Windows V0420 按物理通道编号打开 SDK 端口，采用 500 kbit/s / 2 Mbit/s、80% / 80% 采样点和台架外部终端配置。总线监控读取厂商 SDK 的 TX 回显、RX 和错误码。便携包内含 Python 插件，电脑仍需安装适配的 TestBaseVCI x64 厂商驱动。`Start.cmd --check` 单独报告恒润驱动、设备枚举和定时接口状态。
 
 ## 实机单帧发送
 

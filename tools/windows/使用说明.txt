@@ -13,7 +13,16 @@ Android 车机性能监测工具 · Windows 便携版
 建议使用新版 Edge / Chrome，以支持设备画面所需的 WebCodecs。
 USB 驱动取决于车机厂商；若设备不出现，请安装厂商驱动并检查授权。
 周立功硬件模式需要单独提供的 Windows x64 SDK。按供应商许可及安装说明取得完整 SDK，
-将其放在 backend\zlgcan_x64\，主 DLL 为 zlgcan.dll。自检会报告此可选文件是否存在。
+将同一套 x64 DLL 和依赖目录放在 backend\zlgcan_x64\，主 DLL 为 zlgcan.dll。
+Start.cmd --check 会检查 DLL 架构并尝试加载。WinError 193 时请用同一份完整 x64 SDK 替换，
+保留 kerneldlls 等依赖目录结构。
+
+经纬恒润 TestBaseVCI 需另行安装厂商 Windows 驱动。Python 插件随便携包提供。
+V0420 可使用官方二次开发 SDK 内的 VCI_V2.4.6R_Setup.exe。接好 USB 后运行
+Start.cmd --check，查看单独显示的恒润驱动、设备枚举和定时接口状态。
+在「总线控制」选择「经纬恒润」，刷新并选择设备，加载 DBC 后选择通道。
+V0420 采用外部终端，页面通道 0 对应物理 CH1。支持周期接口时，持续报文由设备定时。
+在「节点仿真」可为本次运行选择「关闭 BRS」，保存的节点配置保留原 BRS 设置。
 
 VPC 节点仿真实例位于 docs\can-node-simulation\。在「总线控制」加载同目录的
 BE14-IBUS-VPC-V3.6.dbc，再在「节点仿真」导入 BE14-VDC-bench.nodes.json 并确认预览。

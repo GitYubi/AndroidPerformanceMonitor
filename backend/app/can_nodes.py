@@ -144,7 +144,7 @@ class CanNodes:
         message = device.db.get_message_by_name(name)
         return self.owners.get((channel, *frame_key(message)))
 
-    def start(self, node_id, channel, device, dbc_key, manual, ui, recent_rx):
+    def start(self, node_id, channel, device, dbc_key, manual, ui, recent_rx, *, disable_brs=False):
         if node_id in self.active:
             raise ValueError("节点已开启或正在清理，请先关闭")
         node = next((item for item in self.profiles().nodes if item.id == node_id), None)
@@ -179,7 +179,9 @@ class CanNodes:
                     conflicts.append(f"{name} 最近 1 秒内收到同 ID 的 RX 帧")
             if conflicts:
                 raise ValueError(f"通道 {channel}：{'；'.join(conflicts)}。请先停止或修改冲突任务")
-            runtime = NodeRuntime(node, channel, messages)
+            device.validate_node_periods(channel, {name: tx.period_ms for name, tx in node.transmit.items()
+                                                    if tx.period_ms is not None})
+            runtime = NodeRuntime(node, channel, messages, disable_brs=disable_brs)
             self.active[node_id] = runtime
             self.owners.update({key: runtime for key in keys.values()})
             try:

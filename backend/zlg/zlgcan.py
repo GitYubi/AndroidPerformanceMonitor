@@ -1076,8 +1076,8 @@ def backend_mode() -> str:
 def open_backend(device_index: int, *, device_id=None) -> CanBackend:
     mode = backend_mode()
     if mode == "hirain":
-        from can_adapters.hirain import HirainCanBackend
-        return HirainCanBackend(device_id)
+        from can_adapters.hirain import open_backend as open_hirain
+        return open_hirain(device_id)
     if mode == "simulation":
         return LoopbackBackend()
     if mode == "mac-usb":
@@ -1330,6 +1330,8 @@ class zlgCan:
         except (OSError, RuntimeError) as exc:
             # A missing reply does not prove the card rejected the change.
             # Stop the affected channel before reusing a possibly live slot.
+            operation = "配置" if enabled else "停止"
+            message = f"{operation}报文 0x{frame.arbitration_id:X} 的硬件定时失败"
             try:
                 self.reset(channel)
             except (OSError, RuntimeError) as stop_error:
@@ -1340,8 +1342,8 @@ class zlgCan:
                     if worker.channel == channel:
                         worker.submitted = False
                         worker.error = error
-                raise RuntimeError(f"硬件定时配置失败：{exc}。{error}") from exc
-            raise RuntimeError(f"硬件定时配置失败，已停止通道 {channel}：{exc}") from exc
+                raise RuntimeError(f"{message}：{exc}{error}") from exc
+            raise RuntimeError(f"{message}，已停止通道 {channel}：{exc}") from exc
 
     def _default_period(self, message, task):
         if self.hardware_periodic:
@@ -1472,6 +1474,22 @@ class zlgCan:
                 cycle_time = self._default_period(message, task)
             self._schedule(name, signals, frame, cycle_time * 1_000_000, background=background, send_count=send_count)
 
+    def validate_node_periods(self, channel, periods):
+        with self._state_lock:
+            self._require_send_channel(channel)
+            if not self.hardware_periodic:
+                return
+            for name, period in periods.items():
+                if not 1 <= period <= self._backend.max_period_ms:
+                    raise ValueError(f"报文 {name} 的硬件定时周期超出范围。")
+            used = sum(
+                isinstance(task["func"], HardwarePeriodicSend)
+                for (current_channel, _), task in self.thread_messages.items()
+                if current_channel == channel
+            )
+            if used + len(periods) > self._backend.periodic_slots:
+                raise ValueError(f"通道 {channel} 的可用硬件定时槽不足，无法开启节点。")
+
     def schedule_node_frame(self, channel, message, raw, payload, brs, interval, count):
         """Submit an already validated node payload through the normal scheduler."""
         with self._state_lock:
@@ -1479,6 +1497,11 @@ class zlgCan:
             frame = self._message(channel, message, payload.hex(), message.is_fd, brs)
             values = {signal.name: signal.raw_to_scaled(raw[signal.name], decode_choices=False)
                       for signal in message.signals if signal.name in raw}
+            task = self.thread_messages.get((channel, message.name))
+            worker = task["func"] if task else None
+            if (count == -1 and isinstance(worker, HardwarePeriodicSend) and worker.is_alive()
+                    and worker.period_ms == interval and worker.frame.equals(frame, timestamp_delta=None)):
+                return
             self._schedule(message.name, values, frame, interval * 1_000_000, send_count=count)
 
     def stop_node_frames(self, channel, names):

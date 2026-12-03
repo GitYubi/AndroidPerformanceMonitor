@@ -19,10 +19,11 @@ class PendingAction:
 
 
 class NodeRuntime:
-    def __init__(self, config, channel, messages):
+    def __init__(self, config, channel, messages, *, disable_brs=False):
         self.config = config
         self.channel = channel
         self.messages = messages
+        self.disable_brs = disable_brs
         self.receive = {frame_key(messages[name]): name for name in config.receive}
         self.values = {name: encode_frame(messages[name], tx.initial)[0]
                        for name, tx in config.transmit.items()}
@@ -42,6 +43,7 @@ class NodeRuntime:
 
     def snapshot(self):
         return {"state": self.state, "channel": self.channel, "error": self.error,
+                "disable_brs": self.disable_brs,
                 "events": list(self.events)}
 
     def start(self, device):
@@ -57,7 +59,7 @@ class NodeRuntime:
         config = self.config.transmit[name]
         active, payload = encode_frame(message, raw, self.values[name])
         device.schedule_node_frame(self.channel, message, active, payload,
-                                   config.brs, interval, count)
+                                   config.brs and not self.disable_brs, interval, count)
         self.values[name] = active
         self.sending[name] = (count, {})
 

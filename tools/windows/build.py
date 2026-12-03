@@ -143,6 +143,8 @@ def audit_bundle(root: Path) -> None:
     for name in ["Start.cmd", "launcher.py", "dist/public/index.html",
                  "runtime/python/python.exe", "runtime/node/node.exe",
                  "runtime/platform-tools/adb.exe",
+                 "runtime/python/site-packages/can_hirain/hrcan.py",
+                 "backend/can_adapters/hirain_windows.py",
                  "runtime/python/site-packages/uiautomator2/__init__.py",
                  "backend/vendor/scrcpy/scrcpy-server-v3.3.4",
                  *REQUIRED_PROJECT_FILES,

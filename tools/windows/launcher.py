@@ -123,21 +123,55 @@ def prepare_environment(root: Path) -> None:
     os.chdir(root)
 
 
-def check_runtime(root: Path) -> None:
+def check_zlg_sdk(*, load: bool) -> None:
+    from zlg.native import load_vendor_library, validate_x64_dll, vendor_sdk_path
+
+    folder, name = "zlgcan_x64", "zlgcan.dll"
+    path = vendor_sdk_path(folder, name)
+    if not path.is_file():
+        logging.warning("周立功硬件模式需另行安装 SDK：%s", path)
+        return
+    try:
+        if load:
+            load_vendor_library(folder, name)
+        else:
+            validate_x64_dll(path)
+    except (OSError, RuntimeError) as exc:
+        logging.warning("周立功 SDK 检查失败：%s", exc)
+    else:
+        logging.info("周立功 SDK %s：%s", "可加载" if load else "DLL 架构为 x64", path)
+
+
+def check_hirain_sdk() -> str:
+    from can_adapters.hirain import discover
+
+    try:
+        devices = discover()
+    except (RuntimeError, OSError) as exc:
+        logging.warning("恒润 TestBaseVCI 未通过：%s", exc)
+        return "未通过，驱动加载或设备枚举失败"
+    if not devices:
+        logging.info("恒润 TestBaseVCI 驱动可加载，未发现 CAN/CAN FD 设备")
+        return "驱动可加载，未发现设备"
+    logging.info("恒润 TestBaseVCI 已发现 %d 台设备，共 %d 路 CAN/CAN FD",
+                 len(devices), sum(len(device["channels"]) for device in devices))
+    for device in devices:
+        timing = "硬件定时接口可用" if device["capabilities"]["periodic"] == "HARDWARE" else "主机软件定时"
+        logging.info("恒润设备 %s · %s", device["model"] or device["device_id"], timing)
+    return f"驱动可加载，已枚举 {len(devices)} 台设备"
+
+
+def check_runtime(root: Path, *, load_optional_sdk: bool = False) -> str | None:
     import uvicorn  # noqa: F401
     import websockets  # noqa: F401
     import multipart  # noqa: F401
     from app.main import app  # noqa: F401
 
     if os.name != "nt":
-        return  # Native runtime checks are performed on Windows only.
-    from zlg.native import vendor_sdk_path
+        return None  # Native runtime checks are performed on Windows only.
     import uiautomator2  # noqa: F401
-    zlg_sdk = vendor_sdk_path("zlgcan_x64", "zlgcan.dll")
-    if zlg_sdk.is_file():
-        logging.info("周立功可选 SDK 文件存在：%s", zlg_sdk)
-    else:
-        logging.warning("周立功硬件模式需另行安装 SDK：%s", zlg_sdk)
+    check_zlg_sdk(load=load_optional_sdk)
+    hirain_result = check_hirain_sdk() if load_optional_sdk else None
     for tool, args in [("platform-tools/adb.exe", ["version"]), ("node/node.exe", ["--version"])]:
         executable = root / "runtime" / tool
         result = subprocess.run([str(executable), *args], capture_output=True, text=True,
@@ -152,6 +186,7 @@ def check_runtime(root: Path) -> None:
         "const s = (await import('sharp')).default; "
         "await s({create:{width:1,height:1,channels:3,background:'#000'}}).png().toBuffer();",
     ], cwd=root / "tools/ui-test", check=True, timeout=60)
+    return hirain_result
 
 
 def run(args, root: Path) -> int:
@@ -162,9 +197,11 @@ def run(args, root: Path) -> int:
                         handlers=[logging.FileHandler(logs / "launcher.log", encoding="utf-8"),
                                   logging.StreamHandler()])
     if args.check:
-        check_runtime(root)
+        hirain_result = check_runtime(root, load_optional_sdk=True)
         create_app(root)
-        print("运行环境检查通过。")
+        print("应用运行环境检查通过。")
+        if hirain_result is not None:
+            print(f"恒润 TestBaseVCI：{hirain_result}。")
         return 0
     lock = InstanceLock(logs / "launcher.lock")
     metadata = logs / "instance.json"

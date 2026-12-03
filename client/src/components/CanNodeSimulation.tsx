@@ -23,6 +23,7 @@ type Node = {
     state: "stopped" | "starting" | "running" | "cleanup";
     channel?: number;
     error?: string;
+    disable_brs?: boolean;
     events: NodeEvent[];
   };
 };
@@ -65,15 +66,18 @@ export default function CanNodeSimulation({
   request,
   channels,
   dbcKey,
+  canDisableBrs,
 }: {
   request: Request;
   channels: number[];
   dbcKey?: string | null;
+  canDisableBrs: boolean;
 }) {
   const importFile = useRef<HTMLInputElement>(null);
   const [nodes, setNodes] = useState<Node[]>([]);
   const [selection, setSelection] = useState<string[]>([]);
   const [channelByNode, setChannelByNode] = useState<Record<string, number>>({});
+  const [disableBrsByNode, setDisableBrsByNode] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState<{ bundle: unknown; preview: Preview }>();
   const [initial, setInitial] = useState<InitialValues>();
   const [initialMessage, setInitialMessage] = useState("");
@@ -219,6 +223,8 @@ export default function CanNodeSimulation({
         const channel = channels.includes(requestedChannel) ? requestedChannel : channels[0];
         const displayedChannel = running ? runtime.channel : channel;
         const compatible = node.dbc_key === dbcKey;
+        const disableBrs = canDisableBrs && (running ? Boolean(runtime.disable_brs) :
+          (disableBrsByNode[node.id] ?? Boolean(runtime.disable_brs)));
         return (
           <article key={node.id} className="space-y-2 rounded-md border border-border p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -242,11 +248,22 @@ export default function CanNodeSimulation({
                 )}
                 {channels.map(value => <option key={value} value={value}>通道 {value}</option>)}
               </select>
+              {canDisableBrs && (
+                <select className={control} aria-label={`${node.name} BRS`}
+                  disabled={busy || running} value={disableBrs ? "disabled" : "configured"}
+                  onChange={event => {
+                    const disabled = event.currentTarget.value === "disabled";
+                    setDisableBrsByNode(current => ({ ...current, [node.id]: disabled }));
+                  }}>
+                  <option value="configured">按配置使用 BRS</option>
+                  <option value="disabled">关闭 BRS</option>
+                </select>
+              )}
               <button className={control} role="switch" aria-label={`${node.name} 仿真`}
                 aria-checked={running} disabled={busy || (running ? !channels.length : channel === undefined || !compatible)}
                 onClick={() => void operate(async () => {
                   setNodes(await request(running ? "/nodes/stop" : "/nodes/start",
-                    running ? { id: node.id } : { id: node.id, channel }));
+                    running ? { id: node.id } : { id: node.id, channel, disable_brs: disableBrs }));
                 })}>
                 {runtime.state === "cleanup" ? "重试关闭" : running ? "关闭" : "开启"}
               </button>

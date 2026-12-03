@@ -74,7 +74,7 @@ pnpm dev --host 127.0.0.1
 双击 `Start.cmd`，浏览器会自动打开工具；保留运行窗口，先停止采样，再按 `Ctrl+C` 退出。
 包内含 Windows x64 的 Python、Node.js、ADB、scrcpy server、后端依赖和 UI 自动化依赖。
 正常启动无需联网安装依赖；AI UI 用例仍需模型服务与 API Key，USB 连接可能需要厂商驱动。
-周立功硬件模式使用单独提供的 Windows x64 SDK。按供应商的许可和安装说明取得 SDK 后，将完整 SDK 放在解压目录的 `backend/zlgcan_x64/`，主 DLL 为 `zlgcan.dll`。自检会提示 SDK 文件是否存在。
+周立功硬件模式使用单独提供的 Windows x64 SDK。按供应商的许可和安装说明取得 SDK 后，将同一套 x64 DLL 和依赖目录放在解压目录的 `backend/zlgcan_x64/`，主 DLL 为 `zlgcan.dll`。运行 `Start.cmd --check` 可检查架构并实际加载 SDK。若提示 `WinError 193`，请确认主 DLL 及其依赖都来自同一份 x64 SDK。
 
 默认使用 `http://127.0.0.1:8090`，被占用时自动尝试后续端口；前端与 API 共用地址。
 重复双击会打开当前实例。可执行 `Start.cmd --port 8190` 指定端口，
